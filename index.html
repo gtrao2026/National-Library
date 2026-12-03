@@ -309,8 +309,49 @@ html body a.shub .shub-c{position:relative;z-index:1;flex:none;color:#fff!import
 <section id="s-home" class="sec on">
  <form class="srch" onsubmit="homeSearch(event)"><i class="fa-solid fa-magnifying-glass"></i><input id="hq" placeholder="Ask AI: fees, seats, rules, exam dates..." autocomplete="off" enterkeyhint="search"><button type="submit" aria-label="Ask AI"><i class="fa-solid fa-arrow-right"></i></button></form>
  <div class="chips"><button onclick="hqGo('Fee')">💰 Fee</button><button onclick="hqGo('Time')">🕒 Time</button><button onclick="hqGo('Rules')">📜 Rules</button><button onclick="hqGo('Seat')">💺 Seat</button><button onclick="hqGo('News')">📰 News</button><button onclick="hqGo('Quiz')">🧠 Quiz</button><button onclick="go('weather')">🌦️ Mausam</button><button onclick="go('map')">🗺️ Maps</button><button onclick="go('tt')">📅 Time Table</button></div>
-  <div class="card hero2"><div class="row"><div><small id="heroSm">WELCOME TO</small><h1 id="heroName">National Library</h1><div class="sub"><i class="fa-solid fa-location-dot"></i> Maharajganj Azamgarh</div></div><span class="pill"><i class="fa-regular fa-clock"></i> <span id="hrTxt">7 AM – 9 PM</span></span></div>
-  <h2 id="stTxt" style="margin-top:14px">...</h2><div class="bar" style="display:none"><i id="stBar"></i></div><div id="dayLine"></div><div class="g2" id="heroBtns"></div></div>
+  <div class="nxh" id="nxHero" data-state="open" role="region" aria-label="Library open and close status">
+  <div class="nxh-glow" aria-hidden="true"><i class="g-a"></i><i class="g-b"></i></div>
+
+  <div class="nxh-top nx-a" style="--d:120">
+    <div class="nxh-sun" data-notr>
+      <span class="nxh-orb" aria-hidden="true"></span>
+      <span class="nxh-clock" aria-hidden="true"><span id="nxClockT">--:--</span><small id="nxClockA">--</small></span>
+    </div>
+    <button type="button" class="nxh-range" onclick="go('tt')" aria-label="Library timing and time table"><span id="hrTxt">7 AM – 9 PM</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+
+  <div class="nxh-hello nx-a" style="--d:220"><small id="heroSm">WELCOME TO</small><h1 id="heroName">National Library</h1></div>
+  <div class="nxh-loc nx-a" style="--d:260"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Maharajganj Azamgarh</span></div>
+
+  <h2 class="nxh-head nx-a" id="stTxt" style="--d:320">...</h2>
+  <div class="bar" style="display:none"><i id="stBar"></i></div>
+  <div id="dayLine" style="display:none"></div>
+
+  <div class="nxh-cards">
+    <div class="nxh-glass nxh-count nx-a" style="--d:430" data-notr>
+      <div class="nxh-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span id="nxCL">Closes in</span></div>
+      <div class="nxh-big" id="nxBig" role="timer" aria-label="Countdown"><span id="nxHM">00:00</span><span class="big-s" id="nxSS">:00</span></div>
+      <div class="nxh-note" id="nxCN">&nbsp;</div>
+    </div>
+
+    <div class="nxh-glass nxh-act nx-a" style="--d:520" data-notr>
+      <div class="nxh-lab"><span class="nxh-st st-on" id="nxSt"><i></i><b id="nxStT">OPEN</b></span></div>
+      <div class="nxh-bars" id="nxBars" aria-hidden="true">
+        <i style="--i:0;--h:52"></i><i style="--i:1;--h:70"></i><i style="--i:2;--h:86"></i><i style="--i:3;--h:58"></i><i style="--i:4;--h:66"></i><i style="--i:5;--h:94"></i><i style="--i:6;--h:74"></i>
+      </div>
+      <div class="nxh-val"><b id="nxPct">0%</b></div>
+      <div class="nxh-note" id="nxEl">&nbsp;</div>
+    </div>
+  </div>
+
+  <div class="nxh-dock nx-a" style="--d:640">
+    <div class="nxh-nav" id="heroBtns"></div>
+    <div class="nxh-me">
+      <button type="button" class="nxh-bell lgOnly" id="nxBell" onclick="openNotices()" aria-label="Notices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em id="nxBadge" hidden></em></button>
+      <button type="button" class="nxh-av" id="nxAv" onclick="nxProfile()" aria-label="Student login"><span class="av-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="av-dot"></span></button>
+    </div>
+  </div>
+</div>
  <div class="stats" id="stats"></div>
  <h3 class="h"><i class="fa-solid fa-bolt" style="color:var(--acc)"></i> Quick actions</h3><div class="tiles" id="quick"></div>
  <h3 class="h"><i class="fa-solid fa-grip" style="color:var(--br)"></i> Explore</h3><div class="cats" id="tiles"></div>
@@ -9265,6 +9306,285 @@ if(typeof _m==='function'&&typeof _c==='function'){
 function mcArm(){if(!mcE){mcE=function(){mcE=null;var o=document.getElementById('mc8');if(!o)return;var b=o.querySelector('.mcx[aria-label="Back"]');if(b){b.click();mcArm()}else{try{window.MCT.close()}catch(e){}if(document.getElementById('mc8'))mcArm()}};navPush(mcE)}}
 new MutationObserver(function(){var o=document.getElementById('mc8');if(o&&!mcE)mcArm();else if(!o&&mcE){navPop(mcE);mcE=null}}).observe(document.body,{childList:true});
 }catch(e){try{console.warn('nav layer',e)}catch(x){}}})();
+</script>
+<style id="nxh-css">
+/* ===== National Library: Hero X (open/close countdown card) =====
+   Same green + amber palette as before. Card colours do not change with theme. */
+@property --nxp{syntax:'<number>';inherits:false;initial-value:0}
+
+html body #nxHero{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin:0 0 14px;padding:16px 14px 14px;border-radius:40px;color:#fff!important;text-align:left;-webkit-tap-highlight-color:transparent;
+ background:radial-gradient(120% 62% at 6% 0%,rgba(44,138,102,.95) 0%,rgba(44,138,102,0) 72%),linear-gradient(162deg,#1d6149 0%,#143f30 46%,#0a2118 100%);
+ border:1px solid rgba(255,255,255,.13);
+ box-shadow:0 26px 50px -24px rgba(20,90,64,.85),inset 0 1px 0 rgba(255,255,255,.16)}
+html body #nxHero *{box-sizing:border-box}
+html body #nxHero svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body #nxHero button{appearance:none;-webkit-appearance:none;border:0;margin:0;font:inherit;color:inherit!important;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* moving light behind the content */
+html body #nxHero .nxh-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+html body #nxHero .nxh-glow i{position:absolute;border-radius:50%;will-change:transform}
+html body #nxHero .nxh-glow .g-a{left:-60px;top:-70px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,200,98,.55) 0%,rgba(232,144,58,.22) 45%,rgba(232,144,58,0) 70%);animation:nxDrift 9s ease-in-out infinite alternate}
+html body #nxHero .nxh-glow .g-b{right:-80px;bottom:-70px;width:230px;height:230px;background:radial-gradient(circle,rgba(52,195,138,.30),rgba(52,195,138,0) 70%);animation:nxDrift 11s ease-in-out -4s infinite alternate-reverse}
+html body #nxHero::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.15) 50%,transparent 64%);transform:translateX(-125%)}
+
+/* top row: sun orb + live clock, and the timing range */
+html body #nxHero .nxh-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body #nxHero .nxh-sun{display:flex;align-items:center;gap:11px;flex:none}
+html body #nxHero .nxh-orb{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,#ffe6a8 0%,#ffc862 36%,#f5b242 64%,#e8903a 100%);box-shadow:0 0 0 6px rgba(255,200,98,.14),0 0 28px 6px rgba(255,190,80,.5);animation:nxBreath 3.6s ease-in-out infinite}
+html body #nxHero .nxh-clock{font-size:1.45rem;font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:#fff!important;white-space:nowrap}
+html body #nxHero .nxh-clock small{font-size:.5em;font-weight:600;margin-left:4px;opacity:.72;letter-spacing:.04em;vertical-align:.55em;color:inherit!important}
+html body #nxHero .nxh-range{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:7px 8px 7px 12px;border-radius:99px;font-size:.74rem;font-weight:700;line-height:1.15;text-align:right;color:#fff!important;background:rgba(245,185,66,.16);border:1px solid rgba(245,185,66,.38)}
+html body #nxHero .nxh-range svg{width:14px;height:14px;opacity:.85}
+html body #nxHero .nxh-range:active{transform:scale(.97)}
+
+/* greeting + headline */
+html body #nxHero .nxh-hello{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:18px 2px 0}
+html body #nxHero .nxh-hello small{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78)!important;opacity:1}
+html body #nxHero .nxh-hello h1{margin:0;font-size:1.02rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;color:#fff!important}
+html body #nxHero .nxh-loc{display:flex;align-items:center;gap:6px;margin:3px 2px 0;font-size:.74rem;font-weight:500;color:rgba(255,255,255,.7)!important}
+html body #nxHero .nxh-loc svg{width:13px;height:13px}
+html body #nxHero .nxh-head{margin:10px 2px 0;max-width:94%;font-size:clamp(1.5rem,7.6vw,1.95rem);font-weight:600;line-height:1.14;letter-spacing:-.025em;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.18);text-wrap:balance}
+html body.hol #nxHero .nxh-head{color:#ffc3b8!important;font-weight:600!important}
+
+/* glass cards */
+html body #nxHero .nxh-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+html body #nxHero .nxh-glass{position:relative;display:flex;flex-direction:column;min-width:0;min-height:150px;padding:13px 14px 12px;border-radius:26px;overflow:hidden;
+ background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.14);
+ -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 28px -20px rgba(0,0,0,.7)}
+html body #nxHero .nxh-act{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.2))}
+html body #nxHero .nxh-lab{display:flex;align-items:center;gap:7px;min-height:21px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.88)!important}
+html body #nxHero .nxh-lab svg{width:15px;height:15px}
+html body #nxHero .nxh-big{margin-top:auto;display:flex;align-items:baseline;gap:2px;font-size:clamp(1.55rem,8.4vw,2.2rem);font-weight:600;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff!important}
+html body #nxHero .nxh-big .big-s{font-size:.5em;font-weight:600;letter-spacing:-.02em;color:#ffc862!important;display:inline-block}
+html body #nxHero .nxh-note{margin-top:7px;font-size:.7rem;font-weight:500;line-height:1.25;color:rgba(255,255,255,.66)!important}
+html body #nxHero .nxh-val{margin-top:auto;font-size:1.05rem;font-weight:700;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff!important}
+html body #nxHero .nxh-val b{font-weight:700;color:inherit!important}
+
+/* open / closed chip */
+html body #nxHero .nxh-st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:99px;font-size:.64rem;font-weight:800;letter-spacing:.1em;color:#7ff0bf!important;background:rgba(60,207,146,.16)}
+html body #nxHero .nxh-st b{font-weight:800;color:inherit!important}
+html body #nxHero .nxh-st i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:nxPing 1.8s infinite}
+html body #nxHero .nxh-st.st-off{color:rgba(255,255,255,.74)!important;background:rgba(255,255,255,.1)}
+html body #nxHero .nxh-st.st-off i{animation:none}
+html body #nxHero .nxh-st.st-hol{color:#ffb4a6!important;background:rgba(255,120,100,.16)}
+html body #nxHero .nxh-st.st-hol i{animation:none}
+
+/* day bars: one bar = 1/7 of opening hours */
+html body #nxHero .nxh-bars{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:10px}
+html body #nxHero .nxh-bars i{position:relative;flex:1;max-width:14px;height:calc(var(--h)*1%);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.24);transform-origin:50% 100%}
+html body #nxHero .nxh-bars i::after{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--f,0)*1%);border-radius:99px;background:#fff;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+html body #nxHero .nxh-bars i.bar-now::after{background:linear-gradient(#ffd885,#f5b942);box-shadow:0 0 12px rgba(245,185,66,.8)}
+html body #nxHero .nxh-bars i.bar-now{animation:nxNow 1.8s ease-in-out infinite}
+
+/* bottom dock: old buttons become the nav pill, then bell + profile */
+html body #nxHero .nxh-dock{display:flex;align-items:stretch;gap:10px;margin-top:12px}
+html body #nxHero .nxh-nav,html body #nxHero .nxh-me{display:flex;align-items:center;gap:4px;padding:6px;border-radius:32px;background:rgba(7,26,19,.55);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html body #nxHero .nxh-nav{flex:1;min-width:0}
+html body #nxHero .nxh-me{flex:none;gap:6px}
+html body #nxHero #heroBtns{display:flex!important;grid-template-columns:none!important}
+html body #nxHero #heroBtns .btn{flex:1 1 0;min-width:0;min-height:56px;padding:8px 4px;flex-direction:column;gap:5px;border:0!important;border-radius:26px;font-size:.68rem;font-weight:700;line-height:1.12;text-align:center;box-shadow:none;transition:transform .15s ease,background .2s ease}
+html body #nxHero #heroBtns .btn i{font-size:1.05rem;line-height:1}
+html body #nxHero #heroBtns .btn.acc{background:linear-gradient(135deg,#f5b25a,#e8903a);color:#1a0b00!important;box-shadow:0 10px 22px -10px rgba(232,144,58,.85)}
+html body #nxHero #heroBtns .btn.gl{background:rgba(255,255,255,.1);color:#fff!important;border:0!important}
+html body #nxHero #heroBtns .btn:active{transform:scale(.95)}
+
+html body #nxHero .nxh-bell{position:relative;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff!important}
+html body #nxHero .nxh-bell svg{width:20px;height:20px}
+html body #nxHero .nxh-bell:active,html body #nxHero .nxh-av:active{transform:scale(.94)}
+html body #nxHero .nxh-bell em{position:absolute;top:5px;right:4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.6rem;font-weight:800;color:#1a0b00!important;background:linear-gradient(135deg,#ffd885,#f5b942);box-shadow:0 0 0 2px #12392b}
+html body #nxHero .nxh-bell em[hidden]{display:none}
+html body #nxHero .nxh-bell.has svg{transform-origin:50% 10%;animation:nxRing 4.5s ease-in-out 1.4s infinite}
+
+html body #nxHero .nxh-av{--nxp:0;position:relative;width:50px;height:50px;padding:3px;border-radius:50%;flex:none;background:conic-gradient(from -90deg,#f5b942 calc(var(--nxp)*1%),rgba(255,255,255,.16) 0);transition:--nxp 1.1s cubic-bezier(.2,.8,.2,1),transform .15s ease}
+html body #nxHero .nxh-av .av-in{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff!important;border:2px solid #0d2a20;background:linear-gradient(135deg,#34c38a,#1d6149)}
+html body #nxHero .nxh-av .av-in img{width:100%;height:100%;object-fit:cover;display:block}
+html body #nxHero .nxh-av .av-in b{font-size:1.1rem;font-weight:800;color:#fff!important;line-height:1}
+html body #nxHero .nxh-av .av-in svg{width:22px;height:22px}
+html body #nxHero .nxh-av .av-dot{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:#3ccf92;border:2px solid #0d2a20;display:none}
+html body #nxHero .nxh-av.isin .av-dot{display:block}
+
+/* closed / holiday: calmer sun */
+html body #nxHero:not([data-state="open"]) .nxh-orb{filter:saturate(.5) brightness(.92);animation-duration:6s}
+
+/* entrance animation (JS adds .nx-go when the card is shown) */
+html body #nxHero.nx-go{animation:nxCardIn .9s cubic-bezier(.2,.9,.25,1) backwards}
+html body #nxHero.nx-go .nx-a{animation:nxUp .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--d,0)*1ms)}
+html body #nxHero.nx-go::after{animation:nxSheen 1.5s .95s cubic-bezier(.4,0,.2,1) both}
+html body #nxHero.nx-go .nxh-bars i{animation:nxBarIn .75s cubic-bezier(.2,1.25,.3,1) backwards;animation-delay:calc(var(--i)*70ms + 650ms)}
+html body #nxHero.nx-go .nxh-bars i.bar-now{animation:nxBarIn .75s cubic-bezier(.2,1.25,.3,1) backwards,nxNow 1.8s ease-in-out 1.6s infinite;animation-delay:calc(var(--i)*70ms + 650ms),1.6s}
+html body #nxHero.nx-go .nxh-orb{animation:nxOrbIn .9s cubic-bezier(.2,1.3,.3,1) .1s backwards,nxBreath 3.6s ease-in-out 1s infinite}
+
+@keyframes nxCardIn{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes nxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes nxBarIn{from{transform:scaleY(.06);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes nxOrbIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes nxBreath{0%,100%{transform:scale(1);box-shadow:0 0 0 6px rgba(255,200,98,.14),0 0 28px 6px rgba(255,190,80,.5)}50%{transform:scale(1.07);box-shadow:0 0 0 10px rgba(255,200,98,.1),0 0 38px 10px rgba(255,190,80,.62)}}
+@keyframes nxDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(26px,18px,0) scale(1.14)}}
+@keyframes nxSheen{to{transform:translateX(125%)}}
+@keyframes nxPing{0%{box-shadow:0 0 0 0 rgba(127,240,191,.65)}70%,100%{box-shadow:0 0 0 7px rgba(127,240,191,0)}}
+@keyframes nxNow{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes nxRing{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(14deg)}78%{transform:rotate(-12deg)}82%{transform:rotate(8deg)}86%{transform:rotate(-5deg)}90%{transform:rotate(0)}}
+
+@media(max-width:370px){
+ html body #nxHero{padding:14px 12px 12px;border-radius:34px}
+ html body #nxHero .nxh-orb{width:34px;height:34px}
+ html body #nxHero .nxh-clock{font-size:1.25rem}
+ html body #nxHero .nxh-glass{padding:12px 12px 11px;border-radius:22px}
+ html body #nxHero .nxh-av{width:46px;height:46px}
+ html body #nxHero .nxh-bell{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ html body #nxHero,html body #nxHero *,html body #nxHero::after{animation:none!important;transition:none!important}
+}
+
+</style>
+<script id="nxh-js">
+/* ===== National Library: Hero X logic (countdown, bars, profile photo, bell, animation) ===== */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var p2=function(n){return (n<10?'0':'')+n};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var okImg=function(v){return /^data:image\//.test(String(v||''))};
+var REDUCED=false;try{REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var BARS=7,USER_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+var last={},intro=0,introT=0,lastPlay=0;
+
+function hrs(d){return d.getDay()===0?[8,17]:[7,21]}                 /* same timing rule as the old status code */
+function t12(h){return (h%12||12)+':00 '+(h>=12?'PM':'AM')}
+function hm(s){s=Math.max(0,Math.round(s));return Math.floor(s/3600)+'h '+p2(Math.floor(s%3600/60))+'m'}
+function setT(id,v){var e=$(id);if(e&&last[id]!==v){last[id]=v;e.textContent=v;return true}return false}
+function curStudent(){try{return (typeof PT!=='undefined'&&PT&&PT.m&&PT.s)?PT.s:null}catch(e){return null}}
+
+/* what the card should show right now */
+function calc(){
+ var n=new Date(),h=hrs(n),O=h[0],C=h[1],now=n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),
+     hol=document.body.classList.contains('hol'),st,secs=0,label,note,pct=0,chip,el;
+ if(hol)st='hol';else if(now<O*3600)st='pre';else if(now>=C*3600)st='post';else st='open';
+ if(st==='open'){secs=C*3600-now;label='Closes in';note='at '+t12(C);pct=(now-O*3600)/((C-O)*3600);chip='OPEN';el=hm(now-O*3600)+' elapsed'}
+ else if(st==='pre'){secs=O*3600-now;label='Opens in';note='at '+t12(O);pct=0;chip='CLOSED';el='Not opened yet'}
+ else if(st==='post'){var t=new Date(n.getTime()+864e5),O2=hrs(t)[0];secs=86400-now+O2*3600;label='Opens tomorrow';note='at '+t12(O2);pct=1;chip='CLOSED';el='Day complete'}
+ else{label='Holiday';note='Library aaj band hai';chip='HOLIDAY';el='Closed today'}
+ return {n:n,st:st,secs:secs,label:label,note:note,pct:Math.max(0,Math.min(1,pct)),chip:chip,el:el}
+}
+
+/* one render pass; k (0..1) is the intro count-up factor */
+function render(k){
+ if(k==null)k=1;
+ var r=calc(),root=$('nxHero');if(!root)return;
+ if(root.getAttribute('data-state')!==r.st)root.setAttribute('data-state',r.st);
+
+ var h12=r.n.getHours()%12||12;
+ setT('nxClockT',p2(h12)+':'+p2(r.n.getMinutes()));setT('nxClockA',r.n.getHours()>=12?'PM':'AM');
+
+ var hol=r.st==='hol',s=Math.floor(r.secs*k),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;
+ setT('nxCL',r.label);setT('nxCN',r.note);
+ setT('nxHM',hol?'--:--':p2(hh)+':'+p2(mm));
+ if(setT('nxSS',hol?'':':'+p2(ss))&&!hol&&!REDUCED&&k===1){try{$('nxSS').animate([{opacity:.35,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'})}catch(e){}}
+
+ var chip=$('nxSt');if(chip){var cls='nxh-st '+(r.st==='open'?'st-on':hol?'st-hol':'st-off');if(chip.className!==cls)chip.className=cls}
+ setT('nxStT',r.chip);
+ setT('nxPct',hol?'--':Math.floor(r.pct*100*k)+'%');
+ setT('nxEl',r.el);
+
+ var bars=$('nxBars');
+ if(bars){var kids=bars.children,v=r.pct*BARS,has=false;
+  for(var i=0;i<kids.length;i++){
+   var f=Math.max(0,Math.min(1,v-i))*100,isNow=r.st==='open'&&f>0&&f<100,b=kids[i];
+   if(isNow)has=true;
+   var fs=k>0?String(Math.round(f*10)/10):'0';if(b._f!==fs){b._f=fs;b.style.setProperty('--f',fs)}
+   if(b.classList.contains('bar-now')!==isNow)b.classList.toggle('bar-now',isNow)}
+ }
+ var av=$('nxAv');if(av){var ps=k>0?String(Math.round(r.pct*1000)/10):'0';if(av._p!==ps){av._p=ps;av.style.setProperty('--nxp',ps)}}
+}
+
+/* profile photo: student photo, else first letter, else a person icon */
+function avatar(){
+ var b=$('nxAv');if(!b)return;
+ var s=curStudent(),ph=s?(okImg(s.photo)?s.photo:okImg(s.thumb)?s.thumb:''):'';
+ var sig=s?String(s.name||'')+'|'+(ph?ph.length+ph.slice(-24):''):'-';
+ if(b._sig===sig)return;b._sig=sig;
+ var box=b.querySelector('.av-in');if(!box)return;
+ if(ph)box.innerHTML='<img alt="" decoding="async" src="'+esc(ph)+'">';
+ else if(s&&s.name)box.innerHTML='<b>'+esc(String(s.name).trim().charAt(0).toUpperCase())+'</b>';
+ else box.innerHTML=USER_SVG;
+ b.classList.toggle('isin',!!s);
+ b.setAttribute('aria-label',s?'My profile':'Student login');
+}
+
+/* notice bell: same count as the header bell */
+function bell(){
+ var src=$('badge'),c=src?(parseInt(src.textContent,10)||0):0,nb=$('nxBadge'),bt=$('nxBell');
+ if(nb){var t=c>9?'9+':String(c);if(nb._t!==t){nb._t=t;nb.textContent=c?t:''}nb.hidden=!c}
+ if(bt)bt.classList.toggle('has',c>0);
+}
+
+window.nxProfile=function(){
+ if(curStudent()&&typeof openProfile==='function')return openProfile();
+ if(typeof stLogin==='function')return stLogin();
+ if(typeof go==='function')go('portal');
+};
+
+/* play the entrance animation (count-up + bars grow) */
+function play(){
+ var root=$('nxHero');if(!root)return;
+ lastPlay=Date.now();
+ var bars=$('nxBars');
+ if(REDUCED){render(1);return}
+ if(bars)for(var i=0;i<bars.children.length;i++){bars.children[i]._f='';bars.children[i].style.setProperty('--f','0')}
+ var av=$('nxAv');if(av){av._p='';av.style.setProperty('--nxp','0')}
+ root.classList.remove('nx-go');void root.offsetWidth;root.classList.add('nx-go');
+ intro=1;introT=0;render(0);
+ clearTimeout(play._sf);play._sf=setTimeout(function(){if(intro){intro=0;try{render(1)}catch(e){}}},3500);
+ var start=null,delay=650,dur=1100;
+ (function step(ts){
+  if(start===null)start=ts;
+  var t=ts-start-delay;
+  if(t<0){requestAnimationFrame(step);return}
+  var k=Math.min(1,t/dur);k=1-Math.pow(1-k,3);
+  render(k);
+  if(k<1)requestAnimationFrame(step);else{intro=0;render(1)}
+ })(performance.now());
+}
+
+/* wait for the loading screen to go, then play */
+function whenReady(cb){
+ var tries=0,iv=setInterval(function(){
+  tries++;
+  if(!$('ld')||tries>70){clearInterval(iv);setTimeout(cb,80)}
+ },120);
+}
+
+/* tick once per real second */
+function loop(){
+ try{
+  if(!document.hidden&&!intro){render(1);avatar();bell()}
+ }catch(e){}
+ setTimeout(loop,1000-(Date.now()%1000)+8);
+}
+
+function init(){
+ var root=$('nxHero');if(!root)return;
+ render(1);avatar();bell();
+ loop();
+ whenReady(play);
+ /* play again each time Home is opened */
+ var home=$('s-home');
+ if(home&&window.MutationObserver){
+  var was=home.classList.contains('on');
+  new MutationObserver(function(){
+   var now=home.classList.contains('on');
+   if(now&&!was&&Date.now()-lastPlay>800&&!$('ld'))play();
+   was=now;
+  }).observe(home,{attributes:true,attributeFilter:['class']});
+ }
+ document.addEventListener('visibilitychange',function(){if(!document.hidden){try{render(1);avatar();bell()}catch(e){}}});
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
 </script>
 </body>
 </html>
