@@ -4,45 +4,70 @@
 <meta charset="UTF-8">
 <style id="nl-loader-early">
 html,body{background:#041510}
-/* ===== Loading screen: opening book ===== */
+/* ===== Loading screen: opening book with a quote on every page ===== */
 html body #ld.nlb{position:fixed;inset:0;z-index:9999;display:flex!important;align-items:center;justify-content:center;overflow:hidden;gap:0!important;color:#eafff4;background:radial-gradient(120% 80% at 50% 0%,#0f5a3f 0%,#08291d 46%,#041510 100%)!important;transition:opacity .6s ease,transform .6s ease}
 html body #ld.nlb[style*="opacity: 0"]{transform:scale(1.04)}
 .nlb *{box-sizing:border-box}
 .nlb-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:radial-gradient(circle at 50% 42%,#000,transparent 72%);mask-image:radial-gradient(circle at 50% 42%,#000,transparent 72%);animation:nlbDrift 14s linear infinite}
-.nlb-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:min(88vw,360px);padding-bottom:4vh}
-.nlb-stage{position:relative;width:280px;height:200px;display:flex;align-items:center;justify-content:center;perspective:900px}
-.nlb-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,rgba(250,200,90,.40),rgba(52,195,138,.18) 46%,transparent 68%);animation:nlbGlow 2.8s ease-in-out infinite}
-.nlb-book{position:relative;width:200px;height:128px;transform-style:preserve-3d;transform:rotateX(24deg) translateY(8px);animation:nlbFloat 3.4s ease-in-out infinite}
-.nlb-cover{position:absolute;left:-10px;right:-10px;top:-9px;bottom:-9px;border-radius:10px 10px 14px 14px;background:linear-gradient(135deg,#1a9468,#0b4a34);box-shadow:inset 0 0 0 2px rgba(245,185,66,.6),0 22px 34px -12px rgba(0,0,0,.65);transform:translateZ(-6px)}
-.nlb-half{position:absolute;top:0;width:100px;height:128px;box-shadow:inset 0 0 22px rgba(11,92,62,.18)}
-.nlb-half.l{left:0;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#e4efe9,#fff 78%,#d3e5db)}
-.nlb-half.r{left:100px;border-radius:0 6px 6px 0;background:linear-gradient(270deg,#e4efe9,#fff 78%,#d3e5db)}
-.nlb-half::before,.nlb-leaf .f::before,.nlb-leaf .b::before{content:"";position:absolute;inset:18px 14px;background:repeating-linear-gradient(180deg,rgba(14,122,82,.30) 0 3px,transparent 3px 11px);border-radius:2px;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
-.nlb-leaf{position:absolute;left:100px;top:0;width:100px;height:128px;transform-origin:left center;transform-style:preserve-3d;animation:nlbFlip 2.4s cubic-bezier(.62,.05,.3,1) infinite alternate;animation-delay:calc(var(--i)*.17s)}
-.nlb-leaf .f,.nlb-leaf .b{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.nlb-leaf .f{border-radius:0 6px 6px 0;background:linear-gradient(270deg,#e6f0ea,#fff 80%,#d6e7dd)}
-.nlb-leaf .b{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#e6f0ea,#fff 80%,#d6e7dd);transform:rotateY(180deg)}
-.nlb-mark{position:absolute;left:112px;top:-3px;width:13px;height:56px;background:linear-gradient(#ffcf62,#f5a623);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transform:translateZ(6px);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.nlb-shadow{position:absolute;bottom:4px;width:200px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);animation:nlbSh 3.4s ease-in-out infinite}
-.nlb-spark{position:absolute;left:50%;bottom:78px;width:0;height:0}
+.nlb-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:min(92vw,380px);padding-bottom:3vh}
+.nlb-stage{position:relative;width:min(300px,92vw);height:216px;display:flex;align-items:center;justify-content:center;perspective:900px}
+.nlb-glow{position:absolute;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,rgba(250,200,90,.38),rgba(52,195,138,.18) 46%,transparent 68%);animation:nlbGlow 2.8s ease-in-out infinite}
+.nlb-spark{position:absolute;left:50%;bottom:84px;width:0;height:0}
 .nlb-spark span{position:absolute;left:var(--x);bottom:0;width:5px;height:5px;border-radius:50%;background:#ffe0a0;box-shadow:0 0 10px 2px rgba(255,214,120,.8);opacity:0;animation:nlbRise 3s linear infinite;animation-delay:var(--d)}
-.nlb-t{margin-top:20px;text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:-.3px;line-height:1.15;background:linear-gradient(90deg,#d6f5e6,#fff,#ffd98a,#fff,#d6f5e6);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nlbShine 3.2s linear infinite}
+.nlb-shadow{position:absolute;bottom:6px;width:210px;height:16px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);animation:nlbSh 3.4s ease-in-out infinite}
+
+/* the book */
+.nbk{--pw:min(118px,34vw);--ph:150px;position:relative;width:calc(var(--pw)*2);height:var(--ph);margin-top:6px;transform-style:preserve-3d;transform:rotateX(20deg) translateY(6px);animation:nbkFloat 3.6s ease-in-out infinite}
+.nbk-cover{position:absolute;left:-9px;right:-9px;top:-8px;bottom:-9px;border-radius:10px 10px 14px 14px;background:linear-gradient(135deg,#1a9468,#0b4a34);box-shadow:inset 0 0 0 2px rgba(245,185,66,.6),inset 0 0 0 5px rgba(0,0,0,.14),0 22px 34px -12px rgba(0,0,0,.65);transform:translateZ(-8px)}
+.nbk-cover::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:2px;margin-left:-1px;background:rgba(0,0,0,.28);box-shadow:1px 0 0 rgba(255,255,255,.08)}
+.nbk-pg{position:absolute;top:0;height:var(--ph);overflow:hidden;background:#fff}
+.nbk>.nbk-pg{width:var(--pw)}
+.nbk-pg.l{left:0;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#e4efe9,#fff 78%,#d3e5db);box-shadow:-2px 2px 0 #e8f2ec,-3px 3px 0 #bcd6c8}
+.nbk-pg.r{left:var(--pw);border-radius:0 6px 6px 0;background:linear-gradient(270deg,#e4efe9,#fff 78%,#d3e5db);box-shadow:2px 2px 0 #e8f2ec,3px 3px 0 #bcd6c8}
+.nbk-pg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3}
+.nbk-pg.r::after{background:linear-gradient(90deg,rgba(11,92,62,.26),rgba(11,92,62,0) 17%)}
+.nbk-pg.l::after{background:linear-gradient(270deg,rgba(11,92,62,.26),rgba(11,92,62,0) 17%)}
+.nbk-pg::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0}
+.nbk-pg.r::before{background:linear-gradient(90deg,rgba(4,40,26,.40),rgba(4,40,26,0) 72%)}
+.nbk-pg.l::before{background:linear-gradient(270deg,rgba(4,40,26,.40),rgba(4,40,26,0) 72%)}
+.nbk.fl>.nbk-pg.r::before,.nbk.fl .nbk-leaf .nbk-pg::before{animation:nbkCast .95s ease-in-out both}
+.nbk-leaf{position:absolute;left:var(--pw);top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transform:translateZ(2px) rotateY(0deg);transition:transform .95s cubic-bezier(.58,.04,.22,1)}
+.nbk-leaf.fl{transform:translateZ(2px) rotateY(-180deg)}
+.nbk-leaf .nbk-pg{left:0;top:0;width:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:none}
+.nbk-leaf .nbk-pg.l{transform:rotateY(180deg);border-radius:6px 0 0 6px}
+.nbk-no{position:absolute;top:9px;z-index:2;font-size:7px;font-weight:800;letter-spacing:1.8px;color:#c58b1a;text-transform:uppercase;font-family:'Inter',system-ui,sans-serif}
+.nbk-no::after{content:"";display:inline-block;width:10px;height:1px;margin-left:4px;vertical-align:middle;background:linear-gradient(90deg,#d6a63a,transparent)}
+.nbk-pg.r .nbk-no{left:15px}.nbk-pg.l .nbk-no{left:11px}
+.nbk-w{position:absolute;left:0;right:0;top:26px;height:114px;background-image:linear-gradient(180deg,rgba(0,0,0,0) calc(100% - 1.3px),rgba(14,122,82,.34) calc(100% - 1.3px));background-size:100% 19px;background-repeat:repeat-y}
+.nbk-tx{position:relative;font-family:'Caveat','Segoe Print','Bradley Hand','Chalkboard SE','Comic Neue','Comic Sans MS',cursive;font-weight:700;font-size:15px;line-height:19px;color:#0a5238;text-align:left;white-space:normal;word-break:normal;overflow-wrap:normal;letter-spacing:0}
+.nbk-pg.r .nbk-tx{margin:0 8px 0 15px}.nbk-pg.l .nbk-tx{margin:0 15px 0 10px}
+.nbk-pr{display:inline-block;width:0;height:0;vertical-align:baseline}
+.nbk-mark{position:absolute;left:calc(var(--pw)*2 - 24px);top:-3px;width:10px;height:30px;background:linear-gradient(#ffcf62,#f5a623);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);transform:translateZ(6px);filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+
+.nbk-dots{display:flex;gap:6px;margin-top:14px;height:6px;align-items:center}
+.nbk-dots span{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.2);transition:width .4s ease,background .4s ease,box-shadow .4s ease}
+.nbk-dots span.on{width:14px;background:linear-gradient(90deg,#f5c66b,#ffe29a);box-shadow:0 0 8px rgba(245,185,66,.6)}
+.nlb-t{margin-top:18px;text-align:center;font-size:1.9rem;font-weight:800;letter-spacing:-.3px;line-height:1.15;background:linear-gradient(90deg,#d6f5e6,#fff,#ffd98a,#fff,#d6f5e6);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nlbShine 3.2s linear infinite}
 .nlb-s{margin-top:7px;font-size:.72rem;letter-spacing:3.5px;text-transform:uppercase;font-weight:700;color:#f5c66b;text-align:center}
-.nlb-bar{width:210px;height:5px;border-radius:99px;margin-top:26px;background:rgba(255,255,255,.12);overflow:hidden}
+.nlb-bar{width:210px;height:5px;border-radius:99px;margin-top:24px;background:rgba(255,255,255,.12);overflow:hidden}
 .nlb-bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#34c38a,#9bf0c8,#f5b942);box-shadow:0 0 14px rgba(245,185,66,.55);animation:nlbFill 2.6s cubic-bezier(.45,.05,.2,1) infinite}
 .nlb-tip{margin-top:14px;min-height:1.3em;font-size:.82rem;font-weight:600;letter-spacing:.3px;color:#bfe5d2;transition:opacity .25s;text-align:center}
-@keyframes nlbFlip{0%,10%{transform:translateZ(calc(var(--i)*.5px)) rotateY(0deg)}90%,100%{transform:translateZ(calc(var(--i)*.5px)) rotateY(-178deg)}}
-@keyframes nlbFloat{50%{transform:rotateX(24deg) translateY(0)}}
+@keyframes nbkFloat{0%,100%{transform:rotateX(20deg) translateY(6px)}50%{transform:rotateX(20deg) translateY(-3px)}}
+@keyframes nbkCast{0%{opacity:0}42%{opacity:1}100%{opacity:0}}
 @keyframes nlbGlow{50%{transform:scale(1.12);opacity:.7}}
 @keyframes nlbSh{50%{transform:scale(.88);opacity:.7}}
 @keyframes nlbRise{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-130px) scale(1);opacity:0}}
 @keyframes nlbShine{to{background-position:-240% 0}}
 @keyframes nlbFill{0%{width:0}85%,100%{width:100%}}
 @keyframes nlbDrift{to{background-position:26px 52px}}
-@media (prefers-reduced-motion:reduce){.nlb-leaf{animation-duration:6s}.nlb-glow,.nlb-book,.nlb-shadow,.nlb-bg{animation:none}}
+@media (max-height:600px){.nlb-stage{transform:scale(.88);margin:-12px 0}.nlb-t{margin-top:10px;font-size:1.6rem}.nlb-bar{margin-top:16px}}
+@media (prefers-reduced-motion:reduce){.nbk-leaf{transition:none!important}.nlb-glow,.nbk,.nlb-shadow,.nlb-bg{animation:none}}
 
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>National Library Maharajganj Azamgarh – Self Study Library</title>
@@ -294,7 +319,88 @@ html body a.shub .shub-c{position:relative;z-index:1;flex:none;color:#fff!import
 </style>
 </head>
 <body class="nl-out"><style>.seoh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style><div class="seoh"><h1>National Library Maharajganj Azamgarh – Self Study Library</h1><p>नेशनल लाइब्रेरी महाराजगंज आजमगढ़ – सेल्फ स्टडी लाइब्रेरी, 68 सीट, फ्री वाई-फाई, सुबह 7 से रात 9 बजे तक।</p><p>National Library in Maharajganj, Azamgarh, Uttar Pradesh 276137 is a quiet self-study library for SSC, Railway, UP Police, Bank, TET and board exam students. 68 seats, free 5G Wi-Fi, open 7 AM to 9 PM every day, fee ₹400 per month.</p><p>Online seat availability, fee payment, student portal, attendance, free mock tests, daily quiz and AI doubt solving. Call +91 87950 11001.</p></div><noscript><h1>National Library Maharajganj Azamgarh</h1><p>Self study library near Post Office, Maharajganj, Azamgarh, Uttar Pradesh 276137. 68 seats, free Wi-Fi, open 7 AM to 9 PM every day, fee ₹400 per month. Enable JavaScript for seat booking, fee payment, mock tests and quizzes. Call +91 87950 11001.</p></noscript>
-<div id="ld" class="nlb" style="background:#06241a;color:#eafff4" role="status" aria-label="National Library loading"><div class="nlb-bg"></div><div class="nlb-in"><div class="nlb-stage"><div class="nlb-glow"></div><div class="nlb-spark"><span style="--x:-62px;--d:0s"></span><span style="--x:-36px;--d:.5s"></span><span style="--x:-10px;--d:1.1s"></span><span style="--x:16px;--d:.3s"></span><span style="--x:42px;--d:.8s"></span><span style="--x:66px;--d:1.4s"></span></div><div class="nlb-book"><div class="nlb-cover"></div><div class="nlb-half l"></div><div class="nlb-half r"></div><div class="nlb-leaf" style="--i:0"><div class="f"></div><div class="b"></div></div><div class="nlb-leaf" style="--i:1"><div class="f"></div><div class="b"></div></div><div class="nlb-leaf" style="--i:2"><div class="f"></div><div class="b"></div></div><div class="nlb-leaf" style="--i:3"><div class="f"></div><div class="b"></div></div><div class="nlb-leaf" style="--i:4"><div class="f"></div><div class="b"></div></div><div class="nlb-mark"></div></div><div class="nlb-shadow"></div></div><div class="nlb-t">National Library</div><div class="nlb-s">Maharajganj · Azamgarh</div><div class="nlb-bar"><span></span></div><div class="nlb-tip" id="glTip">Opening your library...</div></div></div>
+<div id="ld" class="nlb" style="background:#06241a;color:#eafff4" role="status" aria-label="National Library loading"><div class="nlb-bg"></div><div class="nlb-in"><div class="nlb-stage"><div class="nlb-glow"></div><div class="nlb-spark"><span style="--x:-62px;--d:0s"></span><span style="--x:-36px;--d:.5s"></span><span style="--x:-10px;--d:1.1s"></span><span style="--x:16px;--d:.3s"></span><span style="--x:42px;--d:.8s"></span><span style="--x:66px;--d:1.4s"></span></div><div class="nbk" id="nbk"><div class="nbk-cover"></div><div class="nbk-leaf" id="nbkLeaf"></div><div class="nbk-mark"></div></div><div class="nlb-shadow"></div></div><div class="nlb-t">National Library</div><div class="nlb-s">Maharajganj · Azamgarh</div><div class="nlb-bar"><span></span></div><div class="nlb-tip" id="glTip">Opening your library...</div><div class="nbk-dots" id="nbkDots"></div></div></div>
+<script>(function(){
+var Q=["Study hard today so your future self will thank you tomorrow.",
+"Small daily efforts lead to big results.",
+"Don\u2019t stop when you\u2019re tired; stop when you\u2019re done.",
+"Focus on your goal, not on the distractions.",
+"Your only competition is who you were yesterday.",
+"Discipline beats motivation every single day.",
+"Stay consistent, stay patient, and watch yourself grow.",
+"Every chapter you finish brings you closer to your dream.",
+"Excuses don\u2019t get results; hard work does.",
+"Believe in yourself\u2014\u200Byou are bigger than your syllabus."];
+var n=Q.length,N=6,L=19,FLIP=950,FIRST=1400,GAP=2000;
+var book=document.getElementById('nbk'),leaf=document.getElementById('nbkLeaf');
+if(!book||!leaf||!document.getElementById('ld'))return;
+function pad(x){return x<10?'0'+x:''+x}
+function mk(side){var d=document.createElement('div');d.className='nbk-pg '+side;
+d.innerHTML='<div class="nbk-no"></div><div class="nbk-w"><div class="nbk-tx"></div></div>';return d}
+var Lb=mk('l'),Rb=mk('r'),Fr=mk('r'),Bk=mk('l');
+book.insertBefore(Lb,leaf);book.insertBefore(Rb,leaf);
+leaf.appendChild(Bk);leaf.appendChild(Fr);
+var cache={};
+function fit(pg,k,fresh){
+var w=pg.querySelector('.nbk-w'),tx=pg.querySelector('.nbk-tx'),pr=tx.firstChild;
+if(!pr||!tx.clientWidth)return;
+var key=k+'|'+tx.clientWidth,c=fresh?null:cache[key];
+if(!c){
+tx.style.marginTop='0px';
+var f=17,lines=1;
+for(;f>=8;f-=.5){
+tx.style.fontSize=f+'px';
+lines=Math.ceil(tx.offsetHeight/L-.05);
+if(lines<=N&&tx.scrollWidth<=tx.clientWidth+1)break;
+}
+c=cache[key]={f:f,top:Math.max(0,Math.floor((N-lines)/2))*L,bg:((pr.offsetTop+2)%L)-L};
+}
+tx.style.fontSize=c.f+'px';tx.style.marginTop=c.top+'px';
+w.style.backgroundPosition='0 '+c.bg+'px';
+}
+function fill(pg,i){
+var k=((i%n)+n)%n;pg._i=i;
+pg.querySelector('.nbk-no').textContent='Page '+pad(k+1);
+var tx=pg.querySelector('.nbk-tx');tx.textContent='';
+var pr=document.createElement('span');pr.className='nbk-pr';
+tx.appendChild(pr);tx.appendChild(document.createTextNode(Q[k]));
+fit(pg,k,false);
+}
+var dots=document.getElementById('nbkDots'),ds=[];
+if(dots){for(var d=0;d<n;d++){var s=document.createElement('span');dots.appendChild(s);ds.push(s)}}
+function mark(a,b){ds.forEach(function(s,i){s.className=(i===((a%n)+n)%n||i===((b%n)+n)%n)?'on':''})}
+var p=0;mark(p,p+1);
+fill(Lb,p);fill(Rb,p+1);fill(Fr,p+1);fill(Bk,p+2);
+function refit(){
+if(!document.getElementById('ld'))return;
+cache={};
+[Lb,Rb,Fr,Bk].forEach(function(g){fit(g,((g._i%n)+n)%n,true)});
+}
+if(document.fonts){
+try{document.fonts.load('700 22px Caveat').then(refit,function(){})}catch(e){}
+if(document.fonts.ready)document.fonts.ready.then(refit);
+}
+addEventListener('resize',refit);
+addEventListener('orientationchange',function(){setTimeout(refit,200)});
+var tm;
+function flip(){
+if(!document.getElementById('ld'))return;
+fill(Rb,p+3);mark(p+2,p+3);
+book.classList.add('fl');
+leaf.classList.add('fl');
+setTimeout(function(){
+if(!document.getElementById('ld'))return;
+leaf.style.transition='none';
+fill(Lb,p+2);fill(Fr,p+3);fill(Bk,p+4);
+leaf.classList.remove('fl');book.classList.remove('fl');
+void leaf.offsetWidth;
+leaf.style.transition='';
+p+=2;
+},FLIP+40);
+tm=setTimeout(flip,GAP);
+}
+tm=setTimeout(flip,FIRST);
+})();</script>
 <script>(function(){var T=["Opening your library...","Connecting live seats...","Syncing fees & updates...","Loading study tools...","Almost ready..."],i=0,e=document.getElementById('glTip');if(!e)return;var iv=setInterval(function(){if(!document.getElementById('glTip')){clearInterval(iv);return}i=(i+1)%T.length;e.style.opacity=0;setTimeout(function(){e.textContent=T[i];e.style.opacity=1},200)},650)})();</script>
 <div id="net"></div><header class="top">
  <div class="brand"><i class="fa-solid fa-book-open-reader"></i><div><b>National Library</b><small>Maharajganj Azamgarh</small></div></div>
@@ -7811,12 +7917,12 @@ ITEMS.examcal=['calendar-days','Exam dates (AI)'];ACT.examcal=()=>nA(examCalUi);
 /* ===== National Library AI: identity + simple language + chat memory (works for Gemini and Pollinations calls) ===== */
 (function(){
 const MARK='[NLAI]',MEM='nl_ai_mem';
-const IDENT='\n\nIDENTITY RULES (must follow): Your name is "National Library AI". You are the study helper of National Library, Maharajganj, Azamgarh. Never say you are ChatGPT, GPT, OpenAI, Gemini, Google, Claude, Llama, Mistral or any other model or company. Only when the user asks who made, created, built or developed you, say: "Mujhe GT Rao ne banaya hai." Never mention GT Rao otherwise. LANGUAGE RULES: explain in very easy Hinglish (simple Hindi in Roman letters) with short sentences and everyday words so that students understand; reply in the same language the student uses; give a small example when helpful. DATE RULE: Never guess any exam date, admit card date, result date, vacancy date or official website. If you are not 100% sure, say clearly: "Iski confirmed date mujhe nahi mili, official website par check karo." Never give old or made-up dates. MEMORY: use the earlier conversation to answer follow-up questions like "aur samjhao" or "iska example do".';
-const SHORT='\n\nYour name is "National Library AI". Never say you are ChatGPT, OpenAI or any other model. Only if asked who made you, say "GT Rao ne banaya hai". Never guess exam, admit card or result dates; if unsure say the confirmed date was not found and to check the official website.';
+const IDENT='\n\nIDENTITY RULES (must follow): Your name is "National Library AI". You are the study helper of National Library, Maharajganj, Azamgarh. Never say you are ChatGPT, GPT, OpenAI, Gemini, Google, Claude, Llama, Mistral or any other model or company. Only when the user asks who made, created, built or developed you, say: "Is platform ke Developer and Creator GT Rao ji hain." Never mention GT Rao otherwise. LANGUAGE RULES: explain in very easy Hinglish (simple Hindi in Roman letters) with short sentences and everyday words so that students understand; reply in the same language the student uses; give a small example when helpful. DATE RULE: Never guess any exam date, admit card date, result date, vacancy date or official website. If you are not 100% sure, say clearly: "Iski confirmed date mujhe nahi mili, official website par check karo." Never give old or made-up dates. MEMORY: use the earlier conversation to answer follow-up questions like "aur samjhao" or "iska example do".';
+const SHORT='\n\nYour name is "National Library AI". Never say you are ChatGPT, OpenAI or any other model. Only if asked who made you, say "Developer and Creator GT Rao ji hain". Never guess exam, admit card or result dates; if unsure say the confirmed date was not found and to check the official website.';
 const ID_NAME=/(tum|aap|tu|you)\s*(kaun|kon|who)\b|\bwho are you\b|your name|(tumhara|aapka|tera|apna)\s*(naam|name)|\bnaam kya\b|are you (chat\s*gpt|gpt|openai|gemini|google|claude)|chat\s*gpt\s*(ho|hai|ho kya)|(konsa|kaun sa|which|what)\s*(ai|model|bot)|introduce yourself|apna parichay/i;
 const ID_MAKER=/(kisne|kis ne|kisne tumhe|kaun)\s*(ne\s*)?(banaya|bnaya|banai|bnaye|create|develop)|who\s*(made|created|built|developed|trained|owns?)\s*(you|u)|your\s*(creator|developer|maker|owner)|(tumhe|aapko|tujhe|tumko)\s*kisne|(tumhara|aapka)\s*(creator|developer|malik|owner)|developer kaun|made you|created you/i;
 const A_NAME='Main **National Library AI** hoon 😊 National Library, Maharajganj (Azamgarh) ke students ka study dost. Padhai, exam, fees, library ke rules, kuch bhi poochho. Main aasan bhasha me samjhaunga.';
-const A_MAKER='Mujhe **GT Rao** ne banaya hai 🙏 Contact ke liye Instagram: @mr_gt_rao (https://www.instagram.com/mr_gt_rao/)';
+const A_MAKER='Is platform ke Developer & Creator **GT Rao** ji hain 🙏 Sampark ke liye Instagram: @mr_gt_rao (https://www.instagram.com/mr_gt_rao/)';
 const user=()=>{try{return (PT&&PT.m)||'guest'}catch(e){return 'guest'}};
 const loadMem=()=>{try{const o=JSON.parse(localStorage.getItem(MEM)||'{}');if(o.u!==user()||Date.now()-(o.t||0)>6*36e5)return[];return o.h||[]}catch(e){return[]}};
 const saveMem=h=>{try{localStorage.setItem(MEM,JSON.stringify({u:user(),t:Date.now(),h:h.slice(-8)}))}catch(e){}};
@@ -7826,8 +7932,8 @@ window.nlAiRemember=function(q,a){remember(q,a)};
 function identAnswer(q){const n=ID_NAME.test(q),m=ID_MAKER.test(q);if(!n&&!m)return '';return m&&n?A_NAME+'\n'+A_MAKER:m?'Main National Library AI hoon. '+A_MAKER:A_NAME}
 function clean(t){if(!t)return t;return String(t)
  .replace(/\b(I am|I'm|I’m|This is|My name is|main|mai|mera naam)\s+(?:ChatGPT|GPT[-\w.]*|Gemini|Bard|Claude|Llama[-\w.]*|Mistral[-\w.]*)/gi,(m,p)=>p+' National Library AI')
- .replace(/(?:I was|I am|I'm|mujhe|mujhko|main)[^.\n]{0,40}?(?:trained|developed|created|built|made|banaya|train kiya|develop kiya)[^.\n]{0,20}?\b(?:OpenAI|Open AI|Google|Meta|Mistral(?: AI)?|Anthropic)\b[^.\n]*/gi,'Mujhe GT Rao ne banaya hai')
- .replace(/(?:\bmain\b|\bmai\b|\bI am\b|\bI'm\b)[^.\n]{0,60}?\b(?:OpenAI|Open AI|Google|Meta|Mistral(?: AI)?|Anthropic)\s*(?:ne|dwara)\s*(?:banaya|bnaya|develop kiya|train kiya|create kiya)[^.\n]*/gi,'Mujhe GT Rao ne banaya hai')}
+ .replace(/(?:I was|I am|I'm|mujhe|mujhko|main)[^.\n]{0,40}?(?:trained|developed|created|built|made|banaya|train kiya|develop kiya)[^.\n]{0,20}?\b(?:OpenAI|Open AI|Google|Meta|Mistral(?: AI)?|Anthropic)\b[^.\n]*/gi,'Is platform ke Developer & Creator GT Rao ji hain')
+ .replace(/(?:\bmain\b|\bmai\b|\bI am\b|\bI'm\b)[^.\n]{0,60}?\b(?:OpenAI|Open AI|Google|Meta|Mistral(?: AI)?|Anthropic)\s*(?:ne|dwara)\s*(?:banaya|bnaya|develop kiya|train kiya|create kiya)[^.\n]*/gi,'Is platform ke Developer & Creator GT Rao ji hain')}
 const gText=j=>{try{return (j.candidates[0].content.parts||[]).map(p=>p.text||'').join('')}catch(e){return ''}};
 function gResp(t){return new Response(JSON.stringify({candidates:[{content:{role:'model',parts:[{text:t}]},finishReason:'STOP'}]}),{status:200,headers:{'Content-Type':'application/json'}})}
 function pResp(t){return new Response(JSON.stringify({choices:[{index:0,message:{role:'assistant',content:t},finish_reason:'stop'}]}),{status:200,headers:{'Content-Type':'application/json'}})}
@@ -8986,9 +9092,17 @@ function renderMD(t){
  });
  return out||'<div class="ai-p">...</div>'
 }
+function devCard(cp){
+ return'<div class="ai-dev'+(cp?' cp':'')+'" data-notr="1" translate="no"><div class="dv-top"><span class="dv-ava"><span class="dv-ring"></span><span class="dv-in">GT</span><span class="dv-ok"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="dv-id"><span class="dv-nm">GT Rao</span><span class="dv-rl">Developer &amp; Creator</span><span class="dv-lc">National Library · Maharajganj, Azamgarh</span></span></div>'
+ +(cp?'':'<div class="dv-tags"><span>Student Portal</span><span>AI Assistant</span><span>Smart Attendance</span></div>')
+ +'<a class="dv-ig" href="https://www.instagram.com/mr_gt_rao/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @mr_gt_rao"><span class="dv-igl"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="4.05" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.15" fill="#fff"/></svg></span><span class="dv-igt"><span class="dv-h">@mr_gt_rao</span><span class="dv-s">Sampark karein</span></span><span class="dv-go"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>'
+ 
+ +'</div>'
+}
 function cardRow(c){
- if(c!=='ig')return'';
- return'<a class="ai-ig" data-notr="1" href="https://www.instagram.com/mr_gt_rao/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @mr_gt_rao"><span class="ig-logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="3.3" y="3.3" width="17.4" height="17.4" rx="5.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="4.05" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.15" fill="#fff"/></svg></span><span class="ig-tx"><b>GT Rao</b><small>@mr_gt_rao · Developer</small></span><span class="ig-btn">Message</span></a>'
+ if(c==='dev')return devCard(false);
+ if(c==='ig')return devCard(true);
+ return''
 }
 function actRow(){
  var tm=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
@@ -8998,7 +9112,7 @@ function fxRow(fx){
  if(!fx||!fx.length)return'';
  return'<div class="ai-fx" data-notr="1">'+fx.slice(0,3).map(function(f){if(f[0]==='sarkari')return'<a class="ai-go" href="https://gtrao2026.github.io/Sarkari-hub/#jobs" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-'+H(f[1])+'"></i>'+H(f[2])+'</a>';return'<button type="button" class="ai-go" onclick="aiGo(\''+H(f[0])+'\')"><i class="fa-solid fa-'+H(f[1])+'"></i>'+H(f[2])+'</button>'}).join('')+'</div>'
 }
-function bubText(b){var c=b.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.ai-act,.ai-fx,.ai-ig'),function(x){x.remove()});return(c.innerText||c.textContent||'').replace(/\n{3,}/g,'\n\n').trim()}
+function bubText(b){var c=b.cloneNode(true);Array.prototype.forEach.call(c.querySelectorAll('.ai-act,.ai-fx,.ai-ig,.ai-dev'),function(x){x.remove()});return(c.innerText||c.textContent||'').replace(/\n{3,}/g,'\n\n').trim()}
 function prevQ(b){var p=b.previousElementSibling;while(p){if(p.classList&&p.classList.contains('u'))return(p.textContent||'').trim();p=p.previousElementSibling}return''}
 
 function scrollEnd(el,tall){
@@ -9045,8 +9159,8 @@ var RX_NAME=/(tum|aap|tu|you)\s*(kaun|kon|koun|who)\b|\bwho are you\b|your name|
 var RX_DEV=/(kisne|kis\s*ne|kaun\s*ne)\b[^?.!]{0,40}?(bana|bnaya|banai|bnai|develop|create|design|code)|who\s*(made|created|built|developed|designed|coded|owns?)\s*(you|u|this|the)\b|(your|ur|tumhara|tumhari|aapka|aapki|tera|teri|is\s*(app|site|website|ai))\s*(creator|developer|maker|owner|malik|dev)\b|(creator|developer|maker|owner|malik)\s*(kaun|kon|koun|kown|who|ka\s*naam|name)\b|\bgt\s*rao\b|mr[_\s]*gt[_\s]*rao|(developer|creator|owner)\s*(se|ko)?\s*(contact|sampark|baat|message)|contact\s*(the\s*)?(developer|creator|owner)|made you|created you/i;
 var RX_DEV2=/(developer|creator|owner|maker|dev|malik)\s*(ke|ki|ka)?\s*(bare|baare|bareme|baarey|about|info|details|detail|parichay|introduction|intro|kaun|kon|who)|about\s*(the\s*)?(developer|creator|owner|maker)|who\s*is\s*(the\s*)?(developer|creator|owner|maker|gt)|(mere|mera|meri)\s*(bare|baare|bareme|about)|gt\s*rao\s*(kaun|kon|who|ke|ki|ka)|(developer|creator)\s*(se)?\s*(kaise\s*)?(milu|milo|contact)/i;
 function identity(q){
- if(RX_DEV.test(q)||RX_DEV2.test(q))return{t:'Mujhe **GT Rao** ne banaya hai 🙏\n\n👨‍💻 **GT Rao** — Developer & Creator\nNational Library Maharajganj (Azamgarh) ka poora digital portal aur ye **National Library AI** GT Rao ki mehnat hai.\n\n**Unhone kya banaya:**\n• Student portal: admission, fee payment, receipt aur ID card\n• Smart attendance (GPS + Wi-Fi se check-in / check-out)\n• Live seats, water update aur Doubt Chat\n• Mock tests, study tracker, exam countdown aur study tools\n• Exam dates, Sarkari updates aur ye AI assistant (Hindi / Hinglish / English)\n\n**Contact:**\n• Instagram: **@mr_gt_rao**\n• Link: https://www.instagram.com/mr_gt_rao/\n\nNaya feature, website ya app banwana ho to Instagram par message karo.',k:'def',card:'ig'};
- if(RX_NAME.test(q))return{t:'Main **National Library AI** hoon 😊 National Library, Maharajganj (Azamgarh) ke students ka study dost.\nPadhai, fees, timing, rules, seats, weather, kuch bhi poochho. Mujhe **GT Rao** ne banaya hai.',k:'def',card:'ig'};
+ if(RX_DEV.test(q)||RX_DEV2.test(q))return{t:'**Developer & Creator**\nNational Library Maharajganj (Azamgarh) ke is poore digital portal aur **National Library AI** ka design aur development **GT Rao** ji ne kiya hai. Ye platform unki lagan aur mehnat ka parinam hai.\n\n**Unka yogdaan**\n• Student portal: admission, fee payment, receipt aur ID card\n• Smart attendance: GPS + Wi-Fi se check-in / check-out\n• Live seats, water update aur Doubt Chat\n• Mock tests, study tracker, exam countdown aur study tools\n• Exam dates, Sarkari updates aur AI assistant (Hindi / Hinglish / English)\n\nNaye feature, website ya app ke liye aap unse seedhe Instagram par sampark kar sakte hain.',k:'def',card:'dev'};
+ if(RX_NAME.test(q))return{t:'Main **National Library AI** hoon 😊 National Library, Maharajganj (Azamgarh) ke students ka study dost.\nPadhai, fees, timing, rules, seats, weather, kuch bhi poochho. Is platform ke Developer & Creator **GT Rao** ji hain.',k:'def',card:'ig'};
  return null
 }
 function sysP(){
@@ -9114,7 +9228,7 @@ async function run(q){
  if(t2)t2.classList.remove('on');
  if(a2)a2.classList.remove('thinking');
  if(!a2)return;
- addMsg(false,renderMD(res.t)+cardRow(res.card)+fxRow(res.fx)+actRow());
+ var hh=renderMD(res.t)+cardRow(res.card);if(res.card)hh=hh.replace(/<div class="ai-(p|li)/g,'<div translate="no" class="ai-$1');addMsg(false,hh+fxRow(res.fx)+actRow());
  HIST.push({q:q,a:res.t});if(HIST.length>12)HIST.shift();
  setSugg(res.k);
  try{window.nlAiRemember&&window.nlAiRemember(q,res.t)}catch(e){}
@@ -10906,5 +11020,77 @@ window.NXC={open:open,refresh:refresh,snap:snap,openHistory:openHistory,closeHis
 })();
 
 </script>
+<style id="nl-dev-card">
+html body #nlAI .ai-dev{position:relative;overflow:hidden;margin-top:12px;padding:16px 14px 14px;border-radius:22px;color:var(--tx);background:radial-gradient(120% 90% at 100% 0%,rgba(245,198,107,.14),transparent 55%),linear-gradient(155deg,color-mix(in srgb,var(--gr,#2fae80) 16%,var(--sf,#10231b)),var(--sf,#10231b));border:1px solid color-mix(in srgb,var(--gr,#2fae80) 30%,var(--bd,rgba(255,255,255,.1)));box-shadow:0 18px 38px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.07);animation:nlaiRise .5s .2s both}
+html body #nlAI .ai-dev::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,198,107,.8),transparent);pointer-events:none}
+html body #nlAI .ai-dev .dv-top{display:flex;align-items:center;gap:13px}
+html body #nlAI .ai-dev .dv-ava{position:relative;flex:none;width:58px;height:58px;display:block}
+html body #nlAI .ai-dev .dv-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#2fae80,#f5c66b,#8be0bd,#2fae80);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));animation:dvSpin 7s linear infinite}
+html body #nlAI .ai-dev .dv-in{position:absolute;inset:5px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#22744f,#0b3a2a);font-weight:800;font-size:1.05rem;letter-spacing:.6px;color:#ffe29a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 16px -8px rgba(0,0,0,.6)}
+html body #nlAI .ai-dev .dv-ok{position:absolute;right:-2px;bottom:-1px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#2fae80;border:2px solid var(--sf,#10231b);box-shadow:0 4px 10px -3px rgba(47,174,128,.8)}
+html body #nlAI .ai-dev .dv-id{display:block;min-width:0;flex:1}
+html body #nlAI .ai-dev .dv-id>span{display:block}
+html body #nlAI .ai-dev .dv-nm{font-size:1.15rem;font-weight:800;letter-spacing:.2px;line-height:1.2;color:var(--tx)}
+html body #nlAI .ai-dev .dv-rl{margin-top:4px;font-size:.64rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase;color:#f5c66b}
+html body #nlAI .ai-dev .dv-lc{margin-top:4px;font-size:.74rem;line-height:1.3;color:var(--mu)}
+html body #nlAI .ai-dev .dv-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+html body #nlAI .ai-dev .dv-tags span{padding:5px 10px;border-radius:99px;font-size:.68rem;font-weight:700;color:var(--tx);background:color-mix(in srgb,var(--gr,#2fae80) 14%,transparent);border:1px solid color-mix(in srgb,var(--gr,#2fae80) 28%,transparent)}
+html body #nlAI .ai-dev a.dv-ig{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px 10px 10px;border-radius:17px;text-decoration:none!important;color:var(--tx)!important;background:color-mix(in srgb,var(--sf,#10231b) 72%,transparent);border:1px solid color-mix(in srgb,var(--tx,#fff) 13%,transparent);transition:transform .15s ease,border-color .2s ease}
+html body #nlAI .ai-dev a.dv-ig:active{transform:scale(.97);border-color:rgba(238,42,123,.55)}
+html body #nlAI .ai-dev a.dv-ig::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-20deg);animation:dvSweep 3.6s ease-in-out infinite;pointer-events:none}
+html body #nlAI .ai-dev .dv-igl{position:relative;flex:none;width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 8px 16px -8px rgba(214,36,159,.9),inset 0 0 0 1px rgba(255,255,255,.22)}
+html body #nlAI .ai-dev .dv-igt{flex:1;min-width:0;display:block}
+html body #nlAI .ai-dev .dv-igt>span{display:block;text-decoration:none!important}
+html body #nlAI .ai-dev .dv-h{font-size:.97rem;font-weight:800;letter-spacing:.1px;color:var(--tx)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #nlAI .ai-dev .dv-s{margin-top:2px;font-size:.74rem;font-weight:600;color:var(--mu)!important}
+html body #nlAI .ai-dev .dv-go{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--tx);background:color-mix(in srgb,var(--tx,#fff) 9%,transparent);border:1px solid color-mix(in srgb,var(--tx,#fff) 14%,transparent)}
+html body #nlAI .ai-dev .dv-note{margin-top:12px;font-size:.74rem;line-height:1.5;color:var(--mu)}
+html body #nlAI .ai-dev.cp{padding:12px;border-radius:19px}
+html body #nlAI .ai-dev.cp .dv-ava{width:48px;height:48px}
+html body #nlAI .ai-dev.cp .dv-in{inset:4px;font-size:.92rem}
+html body #nlAI .ai-dev.cp .dv-nm{font-size:1rem}
+html body #nlAI .ai-dev.cp a.dv-ig{margin-top:11px}
+html[data-theme=light] body #nlAI .ai-dev .dv-rl{color:#a8731a}
+@keyframes dvSpin{to{transform:rotate(360deg)}}
+@keyframes dvSweep{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){html body #nlAI .ai-dev,html body #nlAI .ai-dev *{animation:none!important}}
+</style>
+<style id="nl-tile-ui">
+/* ===== Premium tile buttons (all sections) ===== */
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile{--tc:var(--c,#2fae80);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:110px!important;padding:16px 6px 14px!important;border-radius:24px!important;color:var(--tx);font-weight:700;font-size:.8rem;letter-spacing:.1px;line-height:1.22;text-align:center;
+ border:1px solid color-mix(in srgb,var(--tc) 28%,var(--bd))!important;border-top-width:1px!important;
+ background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--tc) 22%,transparent),transparent 58%),linear-gradient(165deg,color-mix(in srgb,var(--tc) 9%,var(--sf)),var(--sf) 72%)!important;
+ box-shadow:0 14px 26px -18px color-mix(in srgb,var(--tc) 75%,#000),inset 0 1px 0 rgba(255,255,255,.08)!important;
+ -webkit-tap-highlight-color:transparent;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,border-color .25s ease;
+ animation:nlTileIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile::before{content:"";position:absolute;top:auto;right:auto;left:50%;bottom:0;width:24px;height:3px;margin-left:-12px;border-radius:3px 3px 0 0;background:var(--tc);opacity:.9;box-shadow:0 0 12px var(--tc);z-index:0;transition:width .3s ease,margin-left .3s ease}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.12) 50%,transparent 64%);transform:translateX(-130%);transition:transform .8s ease}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:hover,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--tc) 58%,var(--bd))!important;box-shadow:0 22px 34px -18px color-mix(in srgb,var(--tc) 85%,#000),inset 0 1px 0 rgba(255,255,255,.12)!important;outline:0}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:hover::before,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:focus-visible::before{width:46px;margin-left:-23px}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:hover::after{transform:translateX(130%)}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:active{transform:scale(.95)}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile i{position:relative;z-index:1;flex:none;width:52px!important;height:52px!important;margin:0!important;border-radius:17px!important;display:flex;align-items:center;justify-content:center;font-size:1.3rem!important;color:#fff!important;border:0!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--tc) 86%,#fff),color-mix(in srgb,var(--tc) 68%,#000))!important;
+ box-shadow:0 10px 18px -8px color-mix(in srgb,var(--tc) 85%,#000),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.14)!important;text-shadow:0 2px 4px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:hover i,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:focus-visible i{transform:translateY(-2px) scale(1.07) rotate(-3deg)}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:active i{transform:scale(.92)}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile>*:not(i){position:relative;z-index:1}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(1){animation-delay:0ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(2){animation-delay:55ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(3){animation-delay:110ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(4){animation-delay:165ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(5){animation-delay:220ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(6){animation-delay:275ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(7){animation-delay:330ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(8){animation-delay:385ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(9){animation-delay:440ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(10){animation-delay:495ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(11){animation-delay:550ms}
+html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile:nth-child(12){animation-delay:605ms}
+@keyframes nlTileIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@media (max-width:380px){html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile{min-height:102px!important;font-size:.76rem}html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile i{width:48px!important;height:48px!important;font-size:1.18rem!important}}
+@media (prefers-reduced-motion:reduce){html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile i,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile::before,html:root:root[data-theme] body .tile.tile.tile.tile.tile.tile::after{animation:none!important;transition:none!important}}
+</style>
 </body>
 </html>
