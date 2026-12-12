@@ -560,7 +560,7 @@ tm=setTimeout(flip,FIRST);
   <div class="g2"><input class="inp" id="sH" type="number" step=".25" min=".25" placeholder="Hours"><button class="btn p" style="flex:0;white-space:nowrap" onclick="logStudy()">Add hours</button></div><div class="bars" id="sBars"></div></div>
  <div class="card"><h3>Exam countdown</h3><div class="g"><label>Exam name<input id="eN"></label><label>Exam date<input id="eD" type="date"></label></div><button class="btn p w" onclick="examSet()">Save countdown</button><div id="eR" style="margin-top:12px;text-align:center"></div></div></div></section>
 
-<section id="s-quotes" class="sec"><h2 class="st"><i class="fa-solid fa-wand-magic-sparkles"></i> Quote Maker</h2>
+<section id="s-quotes" class="sec"><h2 class="st"><i class="fa-solid fa-wand-magic-sparkles"></i> Quote Studio</h2><div id="qs"></div>
  <div class="card" style="max-width:420px;margin-inline:auto;text-align:center"><label style="text-align:left">Language<select id="qL"><option value="en">English</option><option value="hi" selected>हिंदी</option><option value="hinglish">Hinglish</option></select></label>
   <canvas id="cv" width="1080" height="1350" style="width:100%;height:auto;border-radius:18px;background:var(--in);aspect-ratio:4/5"></canvas>
   <button class="btn p w" id="qB" style="margin-top:12px" onclick="genQuote()"><i class="fa-solid fa-bolt"></i> Generate quote</button><button class="btn ok w" id="qS" style="margin-top:10px;display:none" onclick="saveQuote()"><i class="fa-solid fa-download"></i> Save image</button></div></section>
@@ -11440,5 +11440,119 @@ setTimeout(function(){if($('qzb'))launch()},800);
 })();
 </script>
 
+<style id="qsCss">#s-quotes>.card{display:none!important}
+#qs{--a:var(--br,#2563eb);--b:var(--br2,#7c3aed);max-width:1040px;margin:0 auto;color:var(--tx,#0f172a)}
+#qs .zw{display:grid;gap:14px}
+@media(min-width:860px){#qs .zw{grid-template-columns:minmax(0,430px) 1fr;align-items:start}#qs .zl{position:sticky;top:76px}}
+#qs .zk{background:var(--sf,#fff);border:1px solid var(--bd,#e2e8f0);border-radius:18px;padding:12px;box-shadow:var(--sh,0 6px 20px rgba(15,23,42,.06));margin-bottom:12px}
+#qs .zs{border-radius:16px;overflow:hidden;background:var(--in,#f1f5f9);display:flex;justify-content:center}
+#qs canvas{display:block;width:auto;height:auto;max-width:100%;max-height:68vh}
+#qs .zc{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--bd,#e2e8f0);background:var(--in,#f1f5f9);color:var(--tx,#0f172a);font:600 12px/1 system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#qs .zc.on{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;color:#fff}
+#qs .zp{width:24px;height:24px;border-radius:50%;border:2px solid var(--sf,#fff);outline:1px solid var(--bd,#cbd5e1);cursor:pointer;padding:0}
+#qs .zp.on{outline:2px solid var(--a);outline-offset:1px}
+#qs .zr{display:flex;flex-wrap:wrap;gap:6px}
+#qs label{display:block;font:700 10.5px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mu,#64748b);margin:12px 0 7px}
+#qs .zk>div:first-child>label,#qs .zk>label:first-child{margin-top:0}
+#qs .zbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;margin-top:10px}
+#qs .zb{height:38px;border-radius:12px;border:1px solid var(--bd,#e2e8f0);background:var(--in,#f1f5f9);color:var(--tx,#0f172a);font:700 13px system-ui,sans-serif;cursor:pointer}
+#qs .zb.p{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border:0}
+#qs .zb:disabled{opacity:.6}
+#qs textarea,#qs input{width:100%;box-sizing:border-box;border:1px solid var(--bd,#e2e8f0);background:var(--in,#f1f5f9);color:var(--tx,#0f172a);border-radius:12px;padding:9px 11px;font:500 14px system-ui,sans-serif;resize:vertical}
+#qs input{margin-top:6px}
+#qs .zn{margin-top:8px;font:600 11px system-ui,sans-serif;color:var(--mu,#64748b);text-align:center}
+</style>
+<script id="qsJs">(function(){
+const $=id=>document.getElementById(id),root=$('qs');if(!root)return;
+const K='nlqs1',KH='nlqsH',T=m=>{try{toast(m)}catch(e){alert(m)}},pick=a=>a[Math.random()*a.length|0];
+const P={ocean:['#0ea5e9','#1e3a8a'],sunset:['#fb923c','#9d174d'],forest:['#10b981','#064e3b'],royal:['#8b5cf6','#1e1b4b'],night:['#475569','#020617'],gold:['#f59e0b','#78350f'],rose:['#fb7185','#4c0519'],aurora:['#22d3ee','#4c1d95'],mint:['#34d399','#0f766e']};
+const TP={glass:{n:'Glass',c:'g',al:'c',f:'s'},minimal:{n:'Minimal',c:0,al:'l',f:'r',bar:1},neon:{n:'Neon',c:'n',al:'c',f:'s'},paper:{n:'Paper',c:'p',al:'c',f:'r',li:1},royal:{n:'Royal',c:'f',al:'c',f:'r'},bold:{n:'Bold',c:0,al:'l',f:'b'},banner:{n:'Banner',c:'b',al:'l',f:'s'}};
+const F={s:'"Noto Sans Devanagari","Segoe UI",Roboto,system-ui,sans-serif',r:'Georgia,"Noto Serif Devanagari","Times New Roman",serif',b:'"Noto Sans Devanagari",Impact,"Arial Black",system-ui,sans-serif'};
+const SZ={post:[1080,1350],sq:[1080,1080],story:[1080,1920]};
+const LIB=[
+['en','study','Education is the most powerful weapon which you can use to change the world.','Nelson Mandela'],
+['en','study','Live as if you were to die tomorrow. Learn as if you were to live forever.','Mahatma Gandhi'],
+['en','success','It always seems impossible until it is done.','Nelson Mandela'],
+['en','success','It does not matter how slowly you go as long as you do not stop.','Confucius'],
+['en','life','Arise, awake, and stop not till the goal is reached.','Swami Vivekananda'],
+['en','life','You have to dream before your dreams can come true.','A. P. J. Abdul Kalam'],
+['en','time','Lost time is never found again.','Benjamin Franklin'],
+['en','time','Time and tide wait for no man.','Proverb'],
+['hi','study','शिक्षा सबसे शक्तिशाली हथियार है, जिससे आप दुनिया बदल सकते हैं।','नेल्सन मंडेला'],
+['hi','study','करत-करत अभ्यास के जड़मति होत सुजान।','कवि वृंद'],
+['hi','success','उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए।','स्वामी विवेकानंद'],
+['hi','success','जहाँ चाह, वहाँ राह।','कहावत'],
+['hi','life','सपने वो नहीं जो नींद में आएँ, सपने वो हैं जो नींद न आने दें।','डॉ. ए.पी.जे. अब्दुल कलाम'],
+['hi','life','किताबें वो दोस्त हैं जो कभी साथ नहीं छोड़तीं।','नेशनल लाइब्रेरी'],
+['hi','time','समय किसी का इंतज़ार नहीं करता।','कहावत'],
+['hi','time','आज का काम कल पर मत छोड़ो।','कहावत'],
+['hinglish','study','Roz thoda padho, ek din sab kuch badal jayega.','National Library'],
+['hinglish','study','Kitaab wo dost hai jo kabhi saath nahi chhodti.','National Library'],
+['hinglish','success','Sapne wo nahi jo neend me aaye, sapne wo hain jo neend na aane de.','A. P. J. Abdul Kalam'],
+['hinglish','success','Jahan chah, wahan raah.','Kahawat'],
+['hinglish','life','Girna haar nahi hai, ruk jana haar hai.','National Library'],
+['hinglish','life','Mehnat itni khamoshi se karo ki safalta shor macha de.','National Library'],
+['hinglish','time','Waqt kisi ka intezaar nahi karta.','Kahawat'],
+['hinglish','time','Aaj ka kaam kal par mat chhodo.','Kahawat']];
+const GEN={
+en:{w:{study:['study','reading','practice'],success:['success','hard work','focus'],life:['life','courage','hope'],time:['time','discipline','patience']},p:['Every hour you give to {w} makes tomorrow better.','Give {w} a little time every day, and life will change by itself.','Trust {w}; the road builds itself as you walk.']},
+hi:{w:{study:['पढ़ाई','ज्ञान','अभ्यास'],success:['सफलता','मेहनत','लगन'],life:['जीवन','हिम्मत','उम्मीद'],time:['समय','अनुशासन','धैर्य']},p:['{w} में लगाया हर घंटा आपके कल को बेहतर बनाता है।','{w} को रोज़ थोड़ा समय दो, ज़िंदगी खुद बदल जाएगी।','{w} पर भरोसा रखो, रास्ते खुद बनते जाएँगे।']},
+hinglish:{w:{study:['padhai','gyaan','abhyas'],success:['safalta','mehnat','lagan'],life:['zindagi','himmat','umeed'],time:['waqt','anushasan','sabr']},p:['{w} me lagaya har ghanta aapke kal ko behtar banata hai.','{w} ko roz thoda waqt do, zindagi khud badal jayegi.','{w} par bharosa rakho, raaste khud ban jayenge.']}};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const st=Object.assign({lg:'hi',tp:'any',tpl:'glass',pl:'ocean',sz:'post',fz:1,ft:1,ai:1,q:'',a:''},ld(K,{}));let H=ld(KH,[]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CH=(k,a)=>a.map(([v,l])=>`<button class="zc" data-k="${k}" data-v="${v}">${l}</button>`).join('');
+function local(lg,tp){const t=tp==='any'?pick(['study','success','life','time']):tp;if(Math.random()<.55){const r=pick(LIB.filter(r=>r[0]===lg&&r[1]===t));return[r[2],r[3]]}const g=GEN[lg];return[pick(g.p).replace(/\{w\}/g,pick(g.w[t])),'National Library']}
+async function get(){if(st.ai&&navigator.onLine&&typeof aiQuoteGet==='function'){try{const r=await Promise.race([aiQuoteGet(st.lg,'random'),new Promise((_,j)=>setTimeout(j,6000))]);if(r&&r[0])return[String(r[0]),String(r[1]||'')]}catch(e){}}let r,n=0;do{r=local(st.lg,st.tp)}while(r[0]===st.q&&++n<5);return r}
+function wrap(x,s,mw){const L=[];let c='';s.split(/\s+/).forEach(w=>{const u=c?c+' '+w:w;if(x.measureText(u).width>mw&&c){L.push(c);c=w}else c=u});if(c)L.push(c);return L}
+function rr(x,a,b,w,h,r){x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h)}
+function draw(){const cv=$('qsC');if(!cv)return;const[W,H2]=SZ[st.sz],x=cv.getContext('2d'),t=TP[st.tpl],pl=P[st.pl],li=!!t.li,neon=st.tpl==='neon';cv.width=W;cv.height=H2;
+const ink=li?'#1f2937':'#fff',acc=li?pl[1]:neon?pl[0]:'#fde68a',m=W*.07,fh=st.ft?H2*(H2>1500?.07:.095):0,top=m,ch=H2-fh-m*.7-top,q=st.q||'…',a=st.a||'';
+const g=x.createLinearGradient(0,0,W,H2);if(neon){g.addColorStop(0,'#070b1a');g.addColorStop(1,'#101a33')}else if(li){g.addColorStop(0,'#fffbeb');g.addColorStop(1,'#fde68a')}else{g.addColorStop(0,pl[0]);g.addColorStop(1,pl[1])}
+x.fillStyle=g;x.fillRect(0,0,W,H2);x.fillStyle=li?'rgba(0,0,0,.05)':'rgba(255,255,255,.07)';for(let i=40;i<W;i+=48)for(let j=40;j<H2-fh;j+=48){x.beginPath();x.arc(i,j,2,0,7);x.fill()}
+const left=t.al==='l',c=t.c,pad=c&&c!=='b'?W*.1:W*.09,mw=W-2*m-2*pad,tx=left?m+pad:W/2,fam=F[t.f],wt=t.f==='b'?900:700,mk=t.f==='b'?0:W*.11;
+let fs=W*.078*st.fz,L,lh;for(;fs>W*.026;fs-=2){x.font=wt+' '+fs+'px '+fam;L=wrap(x,q,mw);lh=fs*1.34;if(L.length*lh+mk<=ch*.62)break}
+const au=Math.max(fs*.52,30),blk=mk+L.length*lh+au*2.4,y0=top+(ch-blk)/2,cw=W-2*m;
+if(c==='g'){rr(x,m,top,cw,ch,36);x.fillStyle='rgba(255,255,255,.12)';x.fill();x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.4)';x.stroke()}
+else if(c==='p'){rr(x,m,top,cw,ch,30);x.fillStyle='rgba(255,255,255,.82)';x.fill();x.lineWidth=3;x.strokeStyle=pl[1]+'66';x.stroke()}
+else if(c==='n'){x.lineWidth=6;x.strokeStyle=pl[0];x.strokeRect(m,top,cw,ch);x.lineWidth=2;x.strokeStyle=pl[0]+'88';x.strokeRect(m+18,top+18,cw-36,ch-36)}
+else if(c==='f'){x.strokeStyle=acc;x.lineWidth=5;x.strokeRect(m,top,cw,ch);x.lineWidth=2;x.strokeRect(m+18,top+18,cw-36,ch-36)}
+else if(c==='b'){x.fillStyle='rgba(0,0,0,.38)';x.fillRect(0,y0-m*.6,W,blk+m*1.2);x.fillStyle=acc;x.fillRect(0,y0-m*.6,W,6)}
+if(t.bar){x.fillStyle=acc;x.fillRect(m+pad-34,y0,8,blk)}
+x.textAlign=left?'left':'center';x.textBaseline='alphabetic';
+if(mk){x.fillStyle=acc;x.globalAlpha=.9;x.font='italic '+W*.2+'px Georgia,serif';x.fillText('“',tx,y0+mk*1.05);x.globalAlpha=1}
+x.font=wt+' '+fs+'px '+fam;x.fillStyle=ink;L.forEach((l,i)=>x.fillText(l,tx,y0+mk+fs+i*lh));
+const ay=y0+mk+L.length*lh+au*1.2;x.fillStyle=acc;if(left)x.fillRect(tx,ay-au*1.05,t.f==='b'?170:90,t.f==='b'?12:5);else x.fillRect(W/2-60,ay-au*1.05,120,4);
+x.font='italic 600 '+au+'px Georgia,"Noto Serif Devanagari",serif';if(a)x.fillText('— '+a,tx,ay+au*.4);
+if(fh){x.fillStyle=neon?'#000':li?pl[1]:'rgba(0,0,0,.38)';x.fillRect(0,H2-fh,W,fh);x.fillStyle=acc;x.fillRect(0,H2-fh,W,5);x.textAlign='left';x.textBaseline='middle';x.font=fh*.42+'px sans-serif';x.fillStyle='#fff';x.fillText('📚',m,H2-fh/2);
+x.font='800 '+fh*.3+'px '+F.s;x.fillText('National Library',m+fh*.62,H2-fh/2-fh*.13);x.font='600 '+fh*.21+'px '+F.s;x.fillStyle='rgba(255,255,255,.72)';x.fillText('Maharajganj Azamgarh',m+fh*.62,H2-fh/2+fh*.2);x.textBaseline='alphabetic'}}
+function sync(){root.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;if(k==='fz')return;b.classList.toggle('on',(k==='ft'||k==='ai')?!!st[k]:st[k]===b.dataset.v)})}
+function hist(){if(!st.q)return;H=[[st.q,st.a]].concat(H.filter(h=>h[0]!==st.q)).slice(0,10);sv(KH,H);rh()}
+function rh(){$('qsH').innerHTML=H.length?H.map((h,i)=>`<button class="zc" data-h="${i}">${esc(h[0].slice(0,16))}…</button>`).join(''):'<span class="zn">Abhi koi quote nahi</span>'}
+function net(){$('qsN').textContent=navigator.onLine?'🟢 Online — AI + offline library':'📴 Offline mode — built-in library chalu hai'}
+function put(r){st.q=r[0];st.a=r[1];$('qsQ').value=st.q;$('qsA').value=st.a;sv(K,st);draw()}
+async function gen(){const b=$('qsG');b.disabled=true;b.textContent='⏳ Creating…';let r;try{r=await get()}catch(e){r=local(st.lg,st.tp)}put(r);hist();b.disabled=false;b.textContent='✨ Generate'}
+function save(){$('qsC').toBlob(bl=>{const u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='NL_Quote_'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);hist();T('Saved ✅')},'image/png')}
+function copy(){const t='“'+st.q+'” — '+st.a;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>T('Copied ✅')).catch(()=>{const e=document.createElement('textarea');e.value=t;document.body.appendChild(e);e.select();try{document.execCommand('copy');T('Copied ✅')}catch(x){T('Copy failed')}e.remove()})}
+function share(){$('qsC').toBlob(async bl=>{const f=new File([bl],'quote.png',{type:'image/png'}),tx='“'+st.q+'” — '+st.a;try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:tx});else if(navigator.share)await navigator.share({text:tx});else save()}catch(e){}},'image/png')}
+root.innerHTML=`<div class="zw"><div class="zl"><div class="zs"><canvas id="qsC"></canvas></div>
+<div class="zbar"><button class="zb p" id="qsG">✨ Generate</button><button class="zb" id="qsS">⬇ Save</button><button class="zb" id="qsCp">⧉ Copy</button><button class="zb" id="qsSh">↗ Share</button></div><div class="zn" id="qsN"></div></div>
+<div class="zr2"><div class="zk"><label>Quote edit karo / apna likho</label><textarea id="qsQ" rows="3" placeholder="Apna quote yahan likho…"></textarea><input id="qsA" placeholder="Author / naam"></div>
+<div class="zk"><label>Language</label><div class="zr">${CH('lg',[['hi','हिंदी'],['hinglish','Hinglish'],['en','English']])}</div>
+<label>Topic</label><div class="zr">${CH('tp',[['any','Any'],['study','Study'],['success','Success'],['life','Life'],['time','Time']])}</div>
+<label>Template</label><div class="zr">${CH('tpl',Object.entries(TP).map(([k,v])=>[k,v.n]))}</div>
+<label>Colour</label><div class="zr">${Object.entries(P).map(([k,v])=>`<button class="zp" data-k="pl" data-v="${k}" title="${k}" style="background:linear-gradient(135deg,${v[0]},${v[1]})"></button>`).join('')}</div>
+<label>Size</label><div class="zr">${CH('sz',[['post','Post 4:5'],['sq','Square'],['story','Story 9:16']])}</div>
+<label>Options</label><div class="zr"><button class="zc" data-k="fz" data-v="-">A−</button><button class="zc" data-k="fz" data-v="+">A+</button>${CH('ft',[['1','📚 Branding']])}${CH('ai',[['1','🤖 AI online']])}</div></div>
+<div class="zk"><label>Recent</label><div class="zr" id="qsH"></div></div></div></div>`;
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.h!==undefined){const h=H[+d.h];if(h)put(h);return}
+if(d.k){const k=d.k;if(k==='ft'||k==='ai')st[k]=st[k]?0:1;else if(k==='fz')st.fz=Math.min(1.4,Math.max(.7,st.fz+(d.v==='+'?.08:-.08)));else st[k]=d.v;sv(K,st);sync();(k==='lg'||k==='tp')?gen():draw();return}
+if(b.id==='qsG')gen();else if(b.id==='qsS')save();else if(b.id==='qsCp')copy();else if(b.id==='qsSh')share()});
+let raf=0;root.addEventListener('input',e=>{if(e.target.id!=='qsQ'&&e.target.id!=='qsA')return;st.q=$('qsQ').value;st.a=$('qsA').value;sv(K,st);cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)});
+addEventListener('online',net);addEventListener('offline',net);
+sync();rh();net();if(st.q){$('qsQ').value=st.q;$('qsA').value=st.a;draw()}else put(local(st.lg,st.tp));
+})();
+</script>
 </body>
 </html>
