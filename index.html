@@ -9073,12 +9073,12 @@ var HIST=[],MSGS=[],chain=Promise.resolve(),rec=null,vvH=null,keyH=null,phT=null
 var LIB={
  'Fees':['Fee','indian-rupee-sign'],'Seats':['Seat','chair'],'Timing':['Time','clock'],'Rules':['Rules','scale-balanced'],
  'Wi-Fi':['wifi','wifi'],'Registration':['registration','user-plus'],'Study tips':['Study tips','lightbulb'],
- 'Weather':['Weather','cloud-sun'],'Login help':['login','right-to-bracket'],'My status':['meri fee aur seat status','user'],'Check-in':['checkin','fingerprint']
+ 'Weather':['Weather','cloud-sun'],'Login help':['login','right-to-bracket'],'My status':['meri fee aur seat status','user'],'Check-in':['checkin','fingerprint'],'My attendance':['meri attendance','calendar-check'],'Last check-in':['mera last check-in','clock-rotate-left'],'My study':['meri study hours aur padhai','book-open']
 };
 var FU={fee:['Seats','Registration','Timing'],time:['Fees','Seats','Rules'],rules:['Timing','Fees','Wi-Fi'],seat:['Fees','Timing','Rules'],
  weather:['Timing','Study tips','Seats'],study:['Fees','Seats','Weather'],reg:['Fees','Login help','Rules'],login:['My status','Registration','Rules'],
  checkin:['Rules','Timing','My status'],receipt:['My status','Fees','Rules'],idcard:['My status','Rules','Check-in'],wifi:['Rules','Timing','Seats'],
- me:['Fees','Seats','Rules'],def:['Fees','Seats','Study tips']};
+ me:['My attendance','Last check-in','My study'],def:['Fees','Seats','Study tips']};
 
 function first(){try{if(PT&&PT.s&&PT.s.name)return String(PT.s.name).trim().split(/\s+/)[0]}catch(e){}return''}
 function seatsFree(){try{if(typeof seats!=='undefined'&&seats&&seats.length)return seats.filter(Boolean).length}catch(e){}return null}
@@ -9160,6 +9160,7 @@ function setStatus(t){var e=G('aiTypT');if(e)e.textContent=t}
 function withTO(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r('')},ms)})])}
 
 function personal(q){
+ var __n=null;try{__n=window.nlPersonal&&window.nlPersonal(q)}catch(e){}if(__n)return __n;
  var t=String(q).toLowerCase();
  if(!/\b(meri|mera|mere|my)\b/.test(t)&&!/\bmy\s*status\b/.test(t))return null;
  if(!/(fee|fees|due|baki|baaki|paid|jama|seat|shift|status|account|profile|id\s*card|portal|member)/.test(t))return null;
@@ -9246,11 +9247,12 @@ async function run(q){
  if(a2)a2.classList.remove('thinking');
  if(!a2)return;
  var hh=renderMD(res.t)+cardRow(res.card);if(res.card)hh=hh.replace(/<div class="ai-(p|li)/g,'<div translate="no" class="ai-$1');addMsg(false,hh+fxRow(res.fx)+actRow());
- HIST.push({q:q,a:res.t});if(HIST.length>12)HIST.shift();
+ HIST.push({q:res.priv?'(private)':q,a:res.priv?'(private)':res.t});if(HIST.length>12)HIST.shift();
  setSugg(res.k);
- try{window.nlAiRemember&&window.nlAiRemember(q,res.t)}catch(e){}
+ try{if(!res.priv)window.nlAiRemember&&window.nlAiRemember(q,res.t)}catch(e){}
 }
 
+window.nlAiWipe=function(){HIST=[];MSGS=[];var h=G('aiH');if(h)h.innerHTML='';var a=G('nlAI');if(a)a.classList.remove('started')};
 /* public: queue so that fast taps never interleave */
 window.aiAsk=function(q){
  q=String(q||(G('aiQ')&&G('aiQ').value)||'').replace(/\s+/g,' ').trim();
@@ -11603,6 +11605,69 @@ if(b.id==='qsG')gen();else if(b.id==='qsS')save();else if(b.id==='qsCp')copy();e
 let raf=0;root.addEventListener('input',e=>{const id=e.target.id;if(id!=='qsQ'&&id!=='qsA'&&id!=='qsU')return;st.q=$('qsQ').value;st.a=$('qsA').value;st.qu=$('qsU').value.trim();sv(K,st);cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)});
 addEventListener('online',net);addEventListener('offline',net);
 $('qsU').value=st.qu||defU();sync();rh();net();if(st.q){$('qsQ').value=st.q;$('qsA').value=st.a;draw()}else put(local(st.lg,st.tp));
+})();
+</script>
+<script id="nlMe">(function(){
+const lc=s=>String(s||'').toLowerCase();let LASTP=0;
+const POSS=/\b(meri|mera|mere|my|mine|apni|apna|apne|myself|was\s+i|am\s+i|i\s+(was|am|have|had|did|attended|studied|paid))\b|मेरी|मेरा|मेरे/i,SELF=/\b(meri|mera|mere|my|mine|main|mai|mujhe|mujhko|mujhse|maine|myself|apni|apna|apne)\b|मेरी|मेरा|मेरे|मुझे|मैंने/i;
+const STRONG=/attendance\s*(kitni|kitna|kya|status|percent|%|batao|dikha)|(last|aakhri|pichh?la)\s*check|check[\s-]*in\s*(kab|kiya|ho gaya|hua)|kitne\s*(din|ghante)\s*(present|padha|padhai|study)|kitna\s*(padha|study)|fees?\s*(baki|baaki|due|jama)\s*(hai|kitni|kitna)|kitni\s*fee\s*(baki|baaki|due)|study\s*hours|padhai\s*(ke\s*)?ghante/i;
+const HOWTO=/\b(kaise|kese|how\s+(to|can|do|should)|tips?|tarika|tariqa|method|strategy|plan|routine|timetable|suggest|advice|salah|sujhav|improve|guide)\b/i,HARD=/kitn[aei]|\bkab\b|status|\blast\b|aakhri|pichh?la|how\s*many|total|baki|baaki|due/i;
+const K={all:/summary|overall|report|dashboard|progress|saari|sari|sab\s*kuch|everything|(mere|mera)\s*(bare|baare)|about\s*(me|myself)|full\s*details?|poori|puri/i,
+last:/(last|aakhri|aakhiri|pichh?la|latest|recent)\s*(check[\s-]*(in|out)|checkin|checkout)|check[\s-]*(in|out)\s*(kab|kitne\s*baje|time|kiya|status|history)|in\s*time|out\s*time|kab\s*(aaya|aayi|gaya|gayi|check)/i,
+att:/attendance|hazri|haziri|hajiri|present|absent|streak|उपस्थिति|हाज़िरी|हाजिरी/i,study:/study|padhai|padha|padhi|पढ़ाई|ghante|घंटे|subject/i,exam:/exam|pariksha|परीक्षा|countdown/i,
+fee:/\bfees?\b|\bdue\b|baki|baaki|paid|jama|payment|receipt|rupay|rupee|₹|फीस|शुल्क/i,book:/\bbooks?\b|kitab|kitaab|issued?|किताब/i,
+prof:/profile|details?|jankari|jaankari|info|account|portal|status|naam|\bname\b|mobile|phone|\bnumber\b|id\s*card|\bid\b|seat|shift|address|\bpata\b|\bdob\b|birth|janm|joined?|admission|prep|taiyari|member|जानकारी|नाम|सीट/i};
+const DATAW=/attendance|hazri|haziri|fees?|due|baki|baaki|paid|payment|mobile|phone|number|address|check[\s-]*in|check[\s-]*out|study|padhai|hours|details?|jankari|record|profile|data|seat|shift|dob|birth|exam|kitab|book|password|\bpin\b|login|present|absent|aaya|aaye|aayi|list|names?|naam/i;
+const OTH1=/\b(uska|uski|uske|unka|unki|unke|iska|iski|iske|inka|inki|inke|his|her|their|usse|unse)\b/i,
+OTH2=/\b(friend|dost|bhai|behen|bahan|sister|brother|classmate|roommate|padosi|papa|mummy|father|mother|student|students|kisi|koi|dusre|doosre|dusra|doosra|other|another|someone|somebody)\b(?:\s*(?:aur|or|dusre|doosre|dusra|doosra|student|students))?\s*(ka|ki|ke|'s|ko)\b/i,
+OTH3=/\b(sabhi|saare|sare|all|every)\s*(the\s*)?(students?|members?|log)\b|\bsab\s*(students?|members?|ka|ki|ke)\b|students?\s*(list|data|records?|details?)|(list|data|record|details?)\s*of\s*(all\s*)?students?|\btopper\b|(kaun|who)\s*(kaun\s*)?(present|aaya|aaye|aayi|check)|kis\s*kis\s*ne|present\s*students?/i;
+const NAMEOF=/([a-z\u0900-\u097f]{2,})\s*(?:ji\s*)?(?:ki|ka|ke|'s|’s)\s*(attendance|hazri|haziri|fees?|mobile|phone|number|address|check[\s-]*in|checkin|study|padhai|details?|jankari|record|payment|dob|seat|shift|book)/i;
+const GEN=/^(meri|mera|mere|my|apni|apna|apne|library|aaj|kal|is|iss|ye|yeh|mahine|month|week|pichhle|pichle|puri|poori|total|roz|daily|last|aakhri|hamari|hamara|hamare|aapki|aapka|aapke|tumhari|tumhara|iski|iska|uski|uska)$/i;
+const ok=()=>{try{return!!(PT&&PT.m&&PT.s)}catch(e){return false}};
+function others(q){const t=lc(q);if(!DATAW.test(t))return false;if(OTH2.test(t)||OTH3.test(t))return true;if(Date.now()-LASTP<18e4&&OTH1.test(t))return true;
+const s=(ok()&&PT.s)||{},own=lc(s.name).split(/\s+/).filter(Boolean);let m=NAMEOF.exec(t);if(m&&!GEN.test(m[1])&&own.indexOf(m[1])<0)return true;
+m=/(attendance|fees?|mobile|phone|number|address|details?|record|payment)\s*(of|for)\s+([A-Z][a-z]{2,})/.exec(q);if(m&&own.indexOf(lc(m[3]))<0)return true;
+const me=String(ok()?PT.m:''),nums=t.match(/\b[6-9]\d{9}\b/g)||[];if(nums.some(n=>n!==me))return true;
+m=/\b(?:id|idno|id\s*card)\s*(?:no\.?|number)?\s*[:#-]?\s*(\d{3,})/.exec(t);return!!(m&&m[1]!==String(s.idNo||''))}
+function topics(q){const t=lc(q);if(HOWTO.test(t)&&!HARD.test(t))return null;const nm=NAMEOF.exec(t),ownN=!!(nm&&ok()&&lc(PT.s.name).split(/\s+/).indexOf(nm[1])>=0),poss=POSS.test(q)||STRONG.test(t)||ownN;if(!(poss||SELF.test(q)))return null;
+if(K.all.test(t)&&poss)return['all'];const o=[];['last','att','fee'].forEach(k=>{if(K[k].test(t))o.push(k)});if(poss)['study','exam','book','prof'].forEach(k=>{if(K[k].test(t))o.push(k)});return o.length?o:null}
+const pad=n=>String(n).padStart(2,'0'),dk=d=>{try{return day(d)}catch(e){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}};
+const tm=ts=>new Date(ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true}),dt=ts=>new Date(ts).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const du=ms=>{const m=Math.max(0,Math.round(ms/6e4)),h=m/60|0,r=m%60;return((h?h+' ghante ':'')+((r||!h)?r+' min':'')).trim()};
+const rel=k=>{const n=Date.now();return k===dk(new Date(n))?'Aaj':k===dk(new Date(n-864e5))?'Kal':dt(new Date(k+'T00:00'))};
+const mask=m=>String(m||'').replace(/^(\d{2})\d+(\d{2})$/,'$1XXXXXX$2');
+function stats(){const s=PT.s,at=PT.at||{},now=Date.now(),today=dk(new Date(now)),cm=today.slice(0,7),keys=Object.keys(at).sort().reverse(),days={};keys.forEach(k=>{days[k]=sess(at[k])});
+const act=keys.filter(k=>days[k].length);let hm=0,hAll=0;act.forEach(k=>days[k].forEach(x=>{if(x.in&&x.out&&x.out>x.in){const h=(x.out-x.in)/36e5;hAll+=h;if(k.startsWith(cm))hm+=h}}));
+const set=new Set(act);let st=0,c=new Date(now);if(!set.has(dk(c)))c=new Date(now-864e5);while(set.has(dk(c))&&st<400){st++;c=new Date(c.getTime()-864e5)}
+return{s,days,act,today,cm,hm,hAll,st,now,last7:act.filter(k=>(now-new Date(k+'T00:00'))/864e5<7).length,mA:act.filter(k=>k.startsWith(cm)).length,pend:act.filter(k=>k!==today&&days[k].some(x=>!x.out))}}
+function todayLine(S){const ss=S.days[S.today]||[];if(!ss.length)return['• Aaj: abhi tak check-in nahi kiya'];const op=ss.find(x=>!x.out);if(op)return['• Aaj: abhi check-in hai ('+tm(op.in)+' se, '+du(S.now-op.in)+')'];return['• Aaj: check-out ho gaya · '+du(ss.reduce((a,x)=>a+(x.out-x.in),0))+' library mein']}
+function sProf(S,q){const s=S.s,o=['**👤 Aapki profile**','• Naam: '+(s.name||'-'),'• Seat: '+(s.seat||'-')+' · Shift: '+(s.shift||'-'),'• ID card: '+(s.idNo||'-'),'• Mobile: '+mask(PT.m)];
+if(s.prep)o.push('• Taiyari: '+s.prep);if(s.joined)o.push('• Join date: '+dt(s.joined));if(s.status)o.push('• Status: '+(s.status==='pending'?'Approval baaki ⏳':s.status==='approved'?'Approved ✅':s.status));
+if(/address|\bpata\b|dob|birth|janm|gender/i.test(q||'')){if(s.address)o.push('• Address: '+s.address);if(s.dob)o.push('• DOB: '+s.dob);if(s.gender)o.push('• Gender: '+s.gender)}return o}
+function sFee(S){const s=S.s,o=['**💰 Aapki fee**'];let pend=[],d=null,pm=[];try{pend=pendList(s)||[]}catch(e){}try{d=dl(s)}catch(e){}try{pm=[...paidSet(s)].sort()}catch(e){}
+if(pend.length)o.push('• Status: 🟠 Baaki hai ('+pend.length+' mahina)','• Baaki mahine: '+pend.slice(0,4).map(mname).join(', ')+(pend.length>4?' +'+(pend.length-4):''));else o.push('• Status: 🟢 Clear'+(typeof d==='number'&&d>=0?' · ~'+d+' din ki fee valid':''));
+if(pm.length)o.push('• Jama mahine: '+pm.length+' (last: '+mname(pm[pm.length-1])+')');const py=Object.values(PT.py||{}).filter(p=>p&&typeof p==='object').sort((a,b)=>b.time-a.time);
+if(py.length)o.push('• Last payment: ₹'+(py[0].amount||0)+(py[0].time?' · '+dt(py[0].time):''),'• Total jama: ₹'+py.reduce((x,p)=>x+(+p.amount||0),0));return o}
+function sLast(S){const o=['**🕘 Last check-in / out**'],k=S.act[0];if(!k)return o.concat('• Abhi tak koi check-in record nahi mila.');const ss=S.days[k],l=ss[ss.length-1];
+o.push('• Last check-in: '+rel(k)+(l.in?', '+tm(l.in):''),'• Check-out: '+(l.out?rel(dk(new Date(l.out)))+', '+tm(l.out)+(l.in?' ('+du(l.out-l.in)+')':''):(k===S.today?'abhi baaki (andar ho)':'nahi hua ⚠️')));return o.concat(todayLine(S))}
+function sAtt(S){const dm=new Date().getDate(),o=['**📅 Aapki attendance**','• Is mahine: '+S.mA+' din present ('+Math.round(S.mA*100/dm)+'% · mahine ke '+dm+' din mein se)','• Pichhle 7 din: '+S.last7+' din present','• Current streak: '+S.st+' din 🔥','• Total record: '+S.act.length+' din present'];
+if(S.hm)o.push('• Is mahine library mein: '+du(S.hm*36e5)+(S.mA?' (roz ~'+du(S.hm/S.mA*36e5)+')':''));if(S.pend.length)o.push('• ⚠️ Check-out baaki: '+S.pend.slice(0,3).map(rel).join(', ')+(S.pend.length>3?' +'+(S.pend.length-3):''));return o}
+function sStudy(S){const o=['**📖 Aapki padhai**'],sl=Object.values(PT.sl||{}).filter(x=>x&&typeof x==='object'),sm={};let sh=0,td=0,mo=0;sl.forEach(x=>{const h=+x.hours||0,n=x.subject||'Other';sh+=h;sm[n]=(sm[n]||0)+h;if(x.date===S.today)td+=h;if(String(x.date).startsWith(S.cm))mo+=h});
+o.push('• Library mein (check-in se): is mahine '+du(S.hm*36e5)+' · total '+du(S.hAll*36e5));if(sl.length){o.push('• Study log: '+sh.toFixed(1)+' ghante total · aaj '+td.toFixed(1)+' · is mahine '+mo.toFixed(1));const top=Object.entries(sm).sort((a,b)=>b[1]-a[1]).slice(0,3);o.push('• Top subject: '+top.map(x=>x[0]+' '+x[1].toFixed(1)+'h').join(', '))}
+o.push('• Streak: '+S.st+' din 🔥');return o}
+function sExam(){const o=['**🎯 Aapke exams**'],now=new Date(),ex=Object.values(PT.ex||{}).filter(e=>e&&typeof e==='object').map(e=>({n:e.name||'Exam',date:e.date,d:/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')?Math.ceil((new Date(e.date+'T00:00')-now)/864e5):null})).filter(e=>e.d===null||e.d>=0).sort((a,b)=>(a.d===null)-(b.d===null)||a.d-b.d);
+if(!ex.length)return o.concat('• Koi exam add nahi hai. Portal → Exams se add karo.');ex.slice(0,4).forEach(e=>o.push('• '+e.n+': '+(e.d===null?'date confirm nahi':e.d===0?'aaj hai!':e.d+' din baaki ('+dt(new Date(e.date+'T00:00'))+')')));return o}
+function sBook(){const o=['**📚 Aapki books**'],b=Object.values(PT.is||{}).filter(x=>x&&typeof x==='object');if(!b.length)return o.concat('• Abhi koi book issue nahi hai.');b.slice(0,5).forEach(x=>o.push('• '+(x.t||'Book')+(x.due?' · return '+dt(x.due)+(x.due<Date.now()?' ⚠️ late':''):'')));return o}
+function sAll(S){const s=S.s,o=['**📋 '+(s.name||'Student')+' ka summary**','• Seat: '+(s.seat||'-')+' · Shift: '+(s.shift||'-')+(s.idNo?' · ID: '+s.idNo:'')].concat(todayLine(S));const k=S.act[0];if(k){const l=S.days[k][S.days[k].length-1];o.push('• Last check-in: '+rel(k)+(l.in?', '+tm(l.in):''))}
+o.push('• Is mahine: '+S.mA+' din present · '+du(S.hm*36e5)+' · streak '+S.st+' din');sFee(S).slice(1,3).forEach(x=>o.push(x));const e=sExam();if(e[1]&&!/nahi hai/.test(e[1]))o.push(e[1]);return o}
+const FX=[['portal','user-graduate','My portal'],['checkin','fingerprint','Check-in / out']];
+window.nlPersonal=function(q){try{q=String(q||'');
+if(others(q))return{t:'🔒 **Privacy**\nMain sirf aapki apni jankari bata sakta hoon. Kisi doosre student ki attendance, fee, mobile ya details share nahi ki jaati.\nApni jankari ke liye poochho:\n• meri attendance\n• mera last check-in\n• meri fee ya study hours',k:'me',fx:FX.slice(0,1),priv:1};
+const tp=topics(q);if(!tp)return null;
+if(!ok())return{t:'**Pehle login karo** 🔐\nApni attendance, check-in, fee aur padhai ki jankari dekhne ke liye student login zaroori hai.\n• Students → Login mein naam, mobile aur 6-digit PIN se login karo',k:'login',fx:FX.slice(0,1),priv:1};
+const S=stats(),M={all:sAll,prof:sProf,fee:sFee,last:sLast,att:sAtt,study:sStudy,exam:sExam,book:sBook};LASTP=Date.now();let o=[];
+['all','prof','fee','last','att','study','exam','book'].filter(k=>tp.indexOf(k)>=0).forEach(k=>{if(o.length)o.push('');o=o.concat(M[k](S,q))});return{t:o.join('\n'),k:'me',fx:FX,priv:1}}catch(e){return null}};
+try{const so=window.stLogout;if(typeof so==='function')window.stLogout=function(){LASTP=0;try{window.nlAiWipe&&window.nlAiWipe();localStorage.removeItem('nl_ai_mem')}catch(e){}return so.apply(this,arguments)}}catch(e){}
 })();
 </script>
 </body>
