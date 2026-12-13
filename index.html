@@ -1214,7 +1214,7 @@ const LINKS={ncert:'https://ncert.nic.in/textbook.php',video:'https://www.allcom
 const openLink=k=>window.open(LINKS[k],'_blank','noopener');
 const fnv=x=>{let h=2166136261;for(const c of String(x)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).toUpperCase().padStart(8,'0')};
 /* learners: photo file = <naam chhote akshar, space ki jagah _>.png  (same folder as index.html) */
-const IMG_DIR='',LEARN_DEF={sel:[['Pradeep','RRB ALP'],['Kanhaiya','RRB ALP'],['Chandresh','UP Police'],['Sumit','RRB Technician'],['Vikas Sharma','RRB ALP'],['Ramanuj','BPSC TRE - Teacher, Bihar']],cur:['Shivam','Banty','Pardum','Dheeraj','G Rao','Prakhar','Shavej']};
+const IMG_DIR='',LEARN_DEF={sel:[['Pradeep','RRB ALP'],['Kanhaiya','RRB ALP'],['Chandresh','UP Police'],['Sumit','RRB Technician'],['Vikas Sharma','RRB Group D'],['Ramanuj','BPSC TRE']],cur:['Shivam','Banty','Pardum','Dheeraj','G Rao','Prakhar','Shavej']};
 const slug=n=>String(n).toLowerCase().trim().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''),imgOf=n=>IMG_DIR+slug(n)+'.png';
 function imgErr(i){const d=document.createElement('div');d.className=i.className;d.textContent=(i.alt||'?')[0];i.replaceWith(d)}
 const lnImg=n=>`<img class="av" src="${esc(imgOf(n))}" alt="${esc(n)}" loading="lazy" onerror="imgErr(this)">`,examIcon=e=>/police/i.test(e)?'shield-halved':/technician/i.test(e)?'train':/teacher|bpsc/i.test(e)?'chalkboard-user':/alp|loco/i.test(e)?'graduation-cap':'award';
@@ -1758,9 +1758,11 @@ async function aiQuoteGet(lg){const th=['discipline','hard work','education','co
 
 /* ---- Current affairs: Gemini + Google Search ---- */
 const _curAff0=curAff;
-curAff=async function(){const c=ls('nl_ca2',null);if(c&&Date.now()-c.t<18e5)return c.d;const today=day(new Date());
- const t=await gem(`Aaj ki date ${today} hai. Google Search se pichhle 7 din ki sabse important aur sahi current affairs (India + World: rajniti, arthvyavastha, raksha, khel, vigyan, puraskar, niyukti, yojna, summit) dhoondho. Bilkul 18 lines do. Har line ka format: YYYY-MM-DD | short Hinglish headline with key fact (max 28 words). Koi extra text, number ya markdown nahi.`,'You are a precise current-affairs editor for Indian competitive exams. Use only verified information from search results.',{search:true,max:2500,t:.2});
- const by={};(t||'').split('\n').forEach(l=>{const m=/^\W*(\d{4}-\d{2}-\d{2})\s*\|\s*(.{20,})$/.exec(l.trim());if(m)(by[m[1]]=by[m[1]]||[]).push(m[2].replace(/\*\*/g,'').trim())});
+curAff=async function(){const c=ls('nl_ca2',null);if(c&&Date.now()-c.t<9e5)return c.d;const today=day(new Date());
+ function addD(k,n){const d=new Date(k+'T00:00');d.setDate(d.getDate()+n);return day(d)}
+ const lo=addD(today,-7);
+ const t=await gem(`Aaj ki date ${today} hai (India). Google Search se sirf ${lo} se ${today} tak (in 7 din ke andar) ki, verified sources se, sabse important current affairs dhoondho — India + World: rajniti, arthvyavastha, raksha, khel, vigyan, puraskar, niyukti, yojna, summit. Jis din ki koi verified khabar na mile, us din ko chhod do — khali ya anumaan wali line mat banao. Kabhi guess, purani ya future date mat do.\nBilkul 18 lines ya usse kam do. Har line ka format: YYYY-MM-DD | short Hinglish headline with key fact (max 28 words). Koi extra text, number, URL ya markdown nahi.`,'You are a precise, fact-checked current-affairs editor for Indian competitive exams. Use only verified information from the search results; never invent a date or an event.',{search:true,max:2500,t:.15});
+ const by={};(t||'').split('\n').forEach(l=>{const m=/^\W*(\d{4}-\d{2}-\d{2})\s*\|\s*(.{20,})$/.exec(l.trim());if(m&&m[1]>=lo&&m[1]<=today)(by[m[1]]=by[m[1]]||[]).push(m[2].replace(/\*\*/g,'').trim())});
  const out=Object.keys(by).sort().reverse().map(d=>({d,its:by[d]}));
  if(out.length){sv('nl_ca2',{t:Date.now(),d:out});return out}return await _curAff0()};
 
@@ -3004,6 +3006,7 @@ ${S('Aabadi (Census 2011)','people-group',`<div class="li"><span>Kul</span><b>46
 ${S('Bhugol','mountain-sun',`<p style="line-height:1.7">Azamgarh gangetic maidan ka zila hai. Padosi zile: Ambedkar Nagar, Sultanpur, Jaunpur, Ghazipur, Mau aur Gorakhpur kshetra. Mukhya nadiyan: <b>Ghaghra (Saryu)</b>, <b>Tamsa (Tons)</b> aur <b>Manjhui</b>. Zile ka kshetrafal 4,054 km² hai (gramin 3,967 km², shehari ~87 km²).</p>`)}
 ${S('Rajneeti','landmark',`<div class="li"><span>Lok Sabha</span><b>Azamgarh, Lalganj (SC)</b></div><div class="li"><span>Vidhan Sabha (10)</span><b></b></div>${CH(['Atrauliya','Gopalpur','Sagri','Mubarakpur','Azamgarh','Nizamabad','Phulpur-Pawai','Didarganj','Lalganj (SC)','Mehnagar (SC)'])}`)}
 ${S('Itihas aur sanskriti','book-open',`<p style="line-height:1.7">Azamgarh shahar 1665 me Azam ne basaya. Zila anek rishi-ashramon ke liye jaana jata hai — <b>Durvasa (Phulpur)</b>, <b>Dattatreya</b> aur <b>Chandrama Rishi</b> ke ashram. <b>Nizamabad</b> ki kali mitti ki pottery ko GI tag mila hai aur <b>Mubarakpur</b> bunkari (Banarasi saree) ke liye prasiddh hai.</p>`)}
+${S('Prasiddh sthal','gopuram',`<div class="li"><span><b>Bhairav Baba Mandir, Maharajganj</b><br><small>Prachin mandir, aastha ka kendra. Har saal Jyeshtha ke Ganga Dussehra par hafte bhar ka mela lagta hai.</small></span></div><a class="btn o w" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bhairav+Baba+Temple+Maharajganj+Azamgarh"><i class="fa-solid fa-location-dot"></i> Map me dekhein</a>`)}
 ${S('Prasiddh log aur sansthayen','award',CH(['Rahul Sankrityayan','Kaifi Azmi (Mijwan)','Allama Shibli Nomani','Ayodhya Singh Upadhyay "Hariaudh" (Nizamabad)','Prakash Singh (Padma Shri, ex-DGP)','Shibli Academy (Darul Musannifin)','Shibli National College','Maharaja Suheldev State University'])+'<p class="mu" style="margin-top:6px;font-size:.76rem">Kaifi Azmi ka janm Mijwan gaon me hua tha.</p>')}
 ${S('Sampark marg','road',`<p style="line-height:1.7">Purvanchal Expressway Azamgarh se hokar guzarta hai. Mukhya rail stations: <b>Azamgarh Jn</b> aur <b>Sarai Mir</b>. Pramukh sadak: NH-233B.</p>`)}
 ${S('Mera ilaka','location-dot',`<div class="li"><span>National Library</span><b>Maharajganj, Azamgarh</b></div><div class="li"><span>PIN</span><b>276137</b></div><div class="li"><span>Maharajganj</span><b>Thana + Nagar Panchayat</b></div>`)}
@@ -6165,7 +6168,7 @@ async function buildStudentPDF(){
   });
   y+=50
  }
- function hbars(items,col){
+ function hbars(items,col,unit){
   var mx=1e-6;items.forEach(function(x){if(x.v>mx)mx=x.v});
   var rowH=7.5,lw=46,bwMax=CW-lw-26;
   items.forEach(function(it){
@@ -6173,7 +6176,7 @@ async function buildStudentPDF(){
    d.setFont('helvetica','normal');d.setFontSize(8.5);tc(C.ink);tx(A(it.l).slice(0,28)||'-',M+2,y+4.6);
    fc(C.bg);d.roundedRect(M+lw,y+1.2,bwMax,4,2,2,'F');
    fc(col);d.roundedRect(M+lw,y+1.2,Math.max(3,it.v/mx*bwMax),4,2,2,'F');
-   d.setFont('helvetica','bold');tc(C.ink);tx(it.v.toFixed(1)+' h',M+lw+bwMax+3,y+4.6);y+=rowH
+   d.setFont('helvetica','bold');tc(C.ink);tx(unit===undefined?it.v.toFixed(1)+' h':it.v+unit,M+lw+bwMax+3,y+4.6);y+=rowH
   });
   y+=6
  }
@@ -6300,7 +6303,29 @@ async function buildStudentPDF(){
  try{(Array.isArray(tt)?tt:Object.values(tt||{})).filter(Boolean).slice().sort(function(a,b){return (a.d-b.d)||String(a.a).localeCompare(String(b.a))}).slice(0,60).forEach(function(o){ttR.push([DFULL[+o.d]||'-',(o.a||'')+' - '+(o.b||''),o.s||'-'])})}catch(e){}
  if(ttR.length){section('Weekly time table','Saved schedule',C.bl);table([{h:'Day',w:30},{h:'Time',w:34},{h:'Subject / Task',w:80}],ttR,{col:C.bl})}
 
- /* ---------- declaration ---------- */
+   /* ---------- graphs ---------- */
+  function cap(t){need(58);d.setFont('helvetica','bold');d.setFontSize(9.5);tc(C.ink);tx(t,M,y+3);y+=6}
+  function donut(parts){var tot=parts.reduce(function(a,p){return a+p.v},0);if(!tot)return;
+   var cv=document.createElement('canvas');cv.width=cv.height=300;var g=cv.getContext('2d'),a=-Math.PI/2;
+   parts.forEach(function(p){var e=a+p.v/tot*Math.PI*2;g.beginPath();g.arc(150,150,115,a,e);g.lineWidth=60;g.strokeStyle='rgb('+p.c.join(',')+')';g.stroke();a=e});
+   d.addImage(cv.toDataURL('image/png'),'PNG',M+4,y,42,42);
+   parts.forEach(function(p,i){fc(p.c);d.roundedRect(M+58,y+10+i*9,4,4,1,1,'F');d.setFont('helvetica','normal');d.setFontSize(9);tc(C.ink);tx(p.l+': '+p.v+' ('+Math.round(p.v*100/tot)+'%)',M+65,y+13.3+i*9)});y+=48}
+  section('Graphs','Attendance, study and fee trends',C.bl);
+  var hrM={},wd=[0,0,0,0,0,0,0],sl={'Before 9':0,'9-12':0,'12-3':0,'After 3':0};
+  (c.ad||[]).forEach(function(k){wd[toDate(k).getDay()]++;((c.days&&c.days[k])||[]).forEach(function(z){if(!z.in)return;var h=new Date(z.in).getHours();sl[h<9?'Before 9':h<12?'9-12':h<15?'12-3':'After 3']++;if(z.out)hrM[String(k).slice(0,7)]=(hrM[String(k).slice(0,7)]||0)+(z.out-z.in)/36e5})});
+  var six=[];for(var q=5;q>=0;q--)six.push(addM(cm,-q));
+  cap('Library hours, last 6 months');vbars(six.map(function(m){return{l:DM[+m.slice(5)-1],v:Math.round(hrM[m]||0)}}),C.gm);
+  cap('Present days by weekday');vbars(wd.map(function(v,i){return{l:DW[i],v:v}}),C.pu);
+  cap('Check-in time pattern');vbars(Object.keys(sl).map(function(k){return{l:k,v:sl[k]}}),C.or);
+  if((c.fm.paid||[]).length||dueN){cap('Fee status (months)');donut([{l:'Paid',v:(c.fm.paid||[]).length,c:C.gm},{l:'Pending',v:dueN,c:C.rd}].filter(function(p){return p.v}))}
+
+  /* ---------- devices, last 3 months ---------- */
+  section('Login devices','Last 3 months, model and IP',C.pu);
+  var dv=null;try{dv=await nlDevices(mob)}catch(e){}
+  if(dv&&dv.length){cap('Logins per device');hbars(dv.slice(0,8).map(function(x){return{l:x.model,v:x.n}}),C.pu,'');}
+  table([{h:'Device model',w:52},{h:'System',w:32},{h:'IP address',w:52},{h:'Logins',w:14,a:'r'},{h:'Last login',w:30}],(dv||[]).map(function(x){return[A(x.model),A(x.os||'-'),x.ips.join(', ')||'-',String(x.n),pd(x.last)]}),{col:C.pu,empty:dv?'No login record in last 3 months':'Login history could not be loaded'});
+
+  /* ---------- declaration ---------- */
  need(30);
  fc(C.gl);dc(C.gm);d.setLineWidth(.3);d.roundedRect(M,y,CW,24,3,3,'FD');
  d.setFont('helvetica','bold');d.setFontSize(9.5);tc(C.g);tx('Official system-generated report',M+6,y+8);
@@ -7844,6 +7869,7 @@ async function liveExam(name,force){
  ['admit_card','application_last'].forEach(k=>{if(isoOk(r[k])&&(r[k]<lo||r[k]>hi))r[k]=''});
  r.status=/^(confirmed|tentative|not_announced|completed)$/.test(r.status)?r.status:(r.exam_date?'confirmed':'not_announced');
  if(r.status==='confirmed'&&!r.exam_date&&!r.exam_dates_text)r.status='not_announced';
+  if(r.status==='confirmed'&&!r.official){r.status='tentative';r.note=(r.note?r.note+'. ':'')+'Official source se date abhi match nahi hui, confirm karein'}
  r.official=OFFICIAL.test(String(r.source_url||'')+' '+String(r.official_site||''))?1:0;
  ['title','exam_dates_text','admit_card','application_last','result','official_site','source_url','note'].forEach(k=>{r[k]=String(r[k]==null?'':r[k]).slice(0,k==='note'?220:160)});
  const found=!!(r.exam_date||r.exam_dates_text||r.status==='completed');
@@ -10360,7 +10386,7 @@ var TOOLS=[
  {id:'adminset',g:'settings',t:'Admin settings',i:'sliders',kw:'password id fee settings telegram'},
  {id:'aiset',g:'settings',t:'AI settings',i:'robot',kw:'gemini api key ai'},
  {id:'sys',g:'settings',t:'Integrations',i:'plug',kw:'integration status system'},
- {id:'emailpol',g:'settings',t:'Email rules',i:'envelope-circle-check',kw:'gmail email policy'},
+ /* emailpol tile removed from admin panel on request; ITEMS.emailpol / ACT.emailpol / emailPol() logic is untouched and still callable (e.g. via go('emailpol')) */
 
  {id:'store',g:'maint',t:'Storage manager',i:'database',kw:'storage cleanup space photos'},
  {id:'pfix',g:'maint',t:'Fee data repair',i:'broom',kw:'fix repair fee data'},
@@ -11668,6 +11694,70 @@ if(!ok())return{t:'**Pehle login karo** 🔐\nApni attendance, check-in, fee aur
 const S=stats(),M={all:sAll,prof:sProf,fee:sFee,last:sLast,att:sAtt,study:sStudy,exam:sExam,book:sBook};LASTP=Date.now();let o=[];
 ['all','prof','fee','last','att','study','exam','book'].filter(k=>tp.indexOf(k)>=0).forEach(k=>{if(o.length)o.push('');o=o.concat(M[k](S,q))});return{t:o.join('\n'),k:'me',fx:FX,priv:1}}catch(e){return null}};
 try{const so=window.stLogout;if(typeof so==='function')window.stLogout=function(){LASTP=0;try{window.nlAiWipe&&window.nlAiWipe();localStorage.removeItem('nl_ai_mem')}catch(e){}return so.apply(this,arguments)}}catch(e){}
+})();
+</script>
+<style id="ckShape">
+html body #nxHero #heroBtns{padding:8px!important;border-radius:34px!important;gap:6px!important}
+html body #nxHero #heroBtns .btn:first-child{border-radius:26px 12px 12px 26px!important}
+html body #nxHero #heroBtns .btn:last-child{border-radius:12px 26px 26px 12px!important}
+html body #nxHero #heroBtns .btn:only-child{border-radius:26px!important}
+html body #nxHero #heroBtns .btn:disabled{background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.35)!important;box-shadow:none!important;cursor:not-allowed;pointer-events:none;transform:none!important;opacity:1!important}
+</style>
+<script id="ckStateMe">(function(){
+/* Check-in / Check-out button state */
+function sync(){try{const b=document.querySelectorAll('#heroBtns .btn[onclick^="ckQuick"]');if(b.length<2)return;
+const on=!!(PT&&PT.m),open=on&&sess((PT.at||{})[day(new Date())]).some(x=>!x.out);
+b.forEach(x=>{const dis=on&&(x.getAttribute('onclick')==='ckQuick(1)'?open:!open);if(x.disabled!==dis)x.disabled=dis})}catch(e){}}
+const h=document.getElementById('heroBtns');if(h)new MutationObserver(sync).observe(h,{childList:true});
+setInterval(sync,700);sync();
+
+/* AI: seedhe aur sahi personal jawab */
+const old=window.nlPersonal;if(typeof old!=='function')return;
+const F={seat:['Seat','seat'],shift:['Shift','shift'],naam:['Naam','name'],name:['Naam','name'],id:['ID card no.','idNo'],mobile:['Mobile','m'],phone:['Mobile','m'],number:['Mobile','m'],address:['Address','address'],pata:['Address','address'],dob:['Date of birth','dob'],taiyari:['Taiyari','prep']};
+const ONE=/\b(?:meri|mera|mere|my|apni|apna)\s+(seat|shift|naam|name|id|mobile|phone|number|address|pata|dob|taiyari)\b(?!\s*(?:card\s*(?:download|banao)|change|badal|update))/i;
+const dur=ms=>{const m=Math.round(ms/6e4);return (m>=60?Math.floor(m/60)+' ghante ':'')+(m%60)+' min'};
+const out=t=>({t:t,k:'me',priv:1,fx:[['portal','user-graduate','My portal']]});
+window.nlPersonal=function(q){const r=old(q);try{
+if(r&&!r.priv)return r; /* privacy ya login wala jawab waisa hi */
+if(!(PT&&PT.m&&PT.s))return r;
+const t=String(q||'').toLowerCase(),s=PT.s,at=PT.at||{},keys=Object.keys(at);
+const all=[];keys.forEach(k=>sess(at[k]).forEach(x=>all.push({k,...x})));
+const done=all.filter(x=>x.in&&x.out>x.in);
+if(/kitni der se|kab se (andar|library|baitha|baithi)|how long.*(inside|been)/.test(t)){const o=sess(at[day(new Date())]).find(x=>!x.out);
+return out(o?'🕘 Aap **'+dur(Date.now()-o.in)+'** se library me ho.':'Aap abhi checked in nahi ho.')}
+if(/(pichh?le|pichh?la|last)\s+(mahine|mahina|month)/.test(t)&&/attendance|hazri|present|padh|study|meri|my/.test(t)&&!/fee|payment/.test(t)){
+const d=new Date();d.setDate(0);const ym=day(d).slice(0,7),days=keys.filter(k=>k.startsWith(ym)&&sess(at[k]).length);
+const ms=done.filter(x=>x.k.startsWith(ym)).reduce((a,x)=>a+x.out-x.in,0);
+return out('📅 **Pichhla mahina**\n• Present: '+days.length+' din\n• Library me: '+dur(ms))}
+if(/\b(meri|mera|mere|my|maine)\b/.test(t)&&/average|ausat|sabse (zyada|lamba)|longest|best day/.test(t)){
+if(!done.length)return out('Abhi poora check-in / check-out record nahi hai.');
+const best=done.reduce((a,x)=>x.out-x.in>a.out-a.in?x:a),sum=done.reduce((a,x)=>a+x.out-x.in,0);
+return out('📊 **Aapka study record**\n• Average session: '+dur(sum/done.length)+'\n• Sabse lamba: '+dur(best.out-best.in)+' ('+best.k+')')}
+const m=ONE.exec(t);
+if(m&&!/fee|attendance|check|aur|and|detail/.test(t)){const f=F[m[1]];let v=f[1]==='m'?String(PT.m).replace(/^(\d\d)\d+(\d\d)$/,'$1XXXXXX$2'):s[f[1]];
+return out(v?'Aapka **'+f[0]+'**: '+v:'Aapki profile me '+f[0]+' abhi add nahi hai. My portal se check karein.')}
+}catch(e){}return r};
+})();
+</script>
+<script id="nlDevMe">(function(){
+const M={'SM-J200':'Samsung Galaxy J2','SM-J210':'Samsung Galaxy J2 (2016)','SM-G532':'Samsung Galaxy J2 Prime','SM-J250':'Samsung Galaxy J2 (2018)','CPH2325':'OPPO A55','CPH2239':'OPPO A54','CPH2185':'OPPO A15','CPH2269':'OPPO A16','CPH2387':'OPPO A57','CPH1909':'OPPO A5s','CPH1901':'OPPO A7'};
+window.nlModel=function(n){const raw=String(n||'').replace(/\s*\((Chrome|Edge|Opera|Firefox|Safari|Browser)\)$/,'').trim();
+if(!raw||raw==='K'||/^(Device|Android phone|Unknown device)$/i.test(raw))return 'Android (model hidden by browser)';
+const k=Object.keys(M).find(k=>raw.toUpperCase().startsWith(k));if(k)return M[k]+' ['+raw+']';
+const b=/^SM-/i.test(raw)?'Samsung ':/^CPH/i.test(raw)?'OPPO ':/^RMX/i.test(raw)?'realme ':/^V\d{4}/i.test(raw)?'vivo ':'';return b+raw};
+window.nlDevices=async function(m){const v=(await DB.ref('library/logins/'+m).limitToLast(1000).once('value')).val()||{};
+const from=new Date();from.setMonth(from.getMonth()-3);const G={};
+Object.values(v).forEach(x=>{if(!x||!(x.time>=from.getTime()))return;const model=nlModel(x.dev),br=(String(x.dev||'').match(/\((\w+)\)$/)||[])[1]||'';
+const g=G[model]||(G[model]={model,os:'',ips:[],n:0,last:0});g.n++;if(x.ip&&x.ip!=='-'&&!g.ips.includes(x.ip))g.ips.push(x.ip);if(x.time>=g.last){g.last=x.time;g.os=x.os||br||g.os}});
+return Object.values(G).sort((a,b)=>b.last-a.last)};
+window.nlDevList=async function(){if(!PT.m)return stLogin();modal('📱 Mere login devices','<p class="mu">Load ho raha hai...</p>');
+let h;try{const l=await nlDevices(PT.m);h=l.map(x=>`<div class="li"><span><b>${esc(x.model)}</b><br><small>IP: ${esc(x.ips.join(', ')||'-')}<br>${x.n} login · aakhri ${new Date(x.last).toLocaleString('en-IN')}</small></span></div>`).join('')||'<p class="mu">Pichhle 3 mahine me koi record nahi.</p>'}catch(e){h='<p class="mu">List load nahi hui. Internet check karke dobara kholein.</p>'}
+modal('📱 Mere login devices (3 mahine)',h)};
+/* auto-login bhi din me ek baar record ho, aur portal me button dikhe */
+let busy=0;setInterval(async()=>{try{if(!PT||!PT.m||!PT.s){const o=document.getElementById('myDevB');if(o)o.remove();return}
+const sec=document.getElementById('s-portal');if(sec&&!document.getElementById('myDevB'))sec.insertAdjacentHTML('beforeend','<button type="button" id="myDevB" class="btn o w" style="margin-top:10px" onclick="nlDevList()"><i class="fa-solid fa-mobile-screen"></i> Mere login devices</button>');
+const m=PT.m,key='nl_devlog_'+m,td=day(new Date());if(busy||localStorage.getItem(key)===td)return;busy=1;
+const v=await devInfo();await DB.ref('library/logins/'+m).push({time:Date.now(),ip:v.ip,dev:v.name,os:v.os||''});localStorage.setItem(key,td)}catch(e){}busy=0},4000);
 })();
 </script>
 </body>
