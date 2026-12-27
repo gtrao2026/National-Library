@@ -1,0 +1,109 @@
+{
+  "rules": {
+    "library": {
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid"
+        }
+      },
+      "students": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$m": {
+          ".write": "auth != null && ((auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.exists())",
+          ".validate": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || ((!data.child('status').exists() || newData.child('status').exists()) && (!data.child('paidTill').exists() || newData.child('paidTill').exists()))",
+          "status": {
+            ".validate": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === 'pending' || newData.val() === data.val()"
+          },
+          "paidTill": {
+            ".validate": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === '' || newData.val() === data.val()"
+          }
+        }
+      },
+      "fee_reqs": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$id": {
+          ".write": "auth != null && ((auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.exists())",
+          "status": {
+            ".validate": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === 'pending' || newData.val() === data.val()"
+          }
+        }
+      },
+      "settings": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "notifications": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "holiday": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "payments": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "examcal": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "expenses": {
+        ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "settings_history": {
+        ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))"
+      },
+      "doubt_chat": {
+        ".read": true,
+        ".write": "auth != null",
+        ".indexOn": [
+          "timestamp"
+        ]
+      },
+      "$other": {
+        ".read": true,
+        ".write": "auth != null"
+      },
+      "authmap": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      },
+      "emailmap": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$k": {
+          ".write": "auth != null && ((newData.exists() && newData.child('uid').val() === auth.uid && (!data.exists() || data.child('m').val() === newData.child('m').val())) || (!data.exists() && !newData.exists()) || (!newData.exists() && data.child('m').isString() && !root.child('library/students/' + data.child('m').val()).exists()))"
+        }
+      },
+      "auth": {
+        ".read": true,
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$m": {
+          ".write": "auth != null && newData.exists()"
+        }
+      },
+      "seclog": {
+        ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.exists()"
+        }
+      },
+      "fee_audit": {
+        ".read": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        ".write": "(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.exists()"
+        }
+      }
+    }
+  }
+}

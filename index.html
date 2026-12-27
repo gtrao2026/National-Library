@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-IN" data-theme="dark">
 <head>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(window.top!==window.self){document.documentElement.style.display='none'}</script>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
@@ -603,7 +605,7 @@ tm=setTimeout(flip,FIRST);
 /* ===== CONFIG: yahin se sab settings badlo ===== */
 const CFG={
  fb:{apiKey:"AIzaSyA0_VNzbFVd_Na0-yVZUGeuAV-dLmgZDyM",authDomain:"national-library-2026.firebaseapp.com",databaseURL:"https://national-library-2026-default-rtdb.firebaseio.com",projectId:"national-library-2026",storageBucket:"national-library-2026.firebasestorage.app",messagingSenderId:"938091901335",appId:"1:938091901335:web:8420a8c73e7a69dba2d4d2"},
- legacyLogin:true,tg:{proxy:"",token:"8785615325:AAEC9O0Xi1ukOG_8q46DUvLqm6TErFa_sHg",chat:"1811199798"},
+ legacyLogin:false,tg:{proxy:"",token:"8785615325:AAEC9O0Xi1ukOG_8q46DUvLqm6TErFa_sHg",chat:"1811199798"},
  upi:"raviprakash4281-1@oksbi",upiName:"RAVI PRAKASH SO RAM SABAD",fee:400,dbMB:900,site:"https://gtrao2026.github.io/National-Library/",
  admin:{u:"National_Library",p:"h1:d7ad9b2e9b1c3931865761d82e3e0f2b4e74a334d248f4171663698a9c157177"},pin:{doc:"h1:d7ad9b2e9b1c3931865761d82e3e0f2b4e74a334d248f4171663698a9c157177",water:"h1:59e82cd5e65102a1dc11ad64b8929bacb9c2500eb0e108cc84ec956b124e01fe",notice:"h1:9558396769cb94fe7759dcd01dc14cb70ee7575697cd3adf92353719f42a978e",chat:"STUDENTS",wipe:"h1:1522e01d1c58f20f9eb620631b7080cd7573f75c88ad0871b3862ec5eabe695d"}
 };
@@ -633,7 +635,7 @@ function tick(){const n=new Date();$('clk').textContent=n.toLocaleTimeString('en
  document.body.classList.toggle('hol',!!holiday);if(holiday){bar.style.width='100%';t.textContent='🏖️ HOLIDAY · Library aaj band hai';if(hr)hr.textContent='Holiday'}else if(h<o){bar.style.width='0';t.textContent='Opens at '+o+':00 AM'+(sun?' (Sunday)':'')}else if(h>=c){bar.style.width='100%';t.textContent='Library closed'}else{bar.style.width=(sc/tot*100)+'%';const r=tot-sc;t.textContent=`Open · closes in ${Math.floor(r/3600)}h ${Math.floor(r%3600/60)}m`+(sun?' · Sunday 8–5':'')}}
 
 /* ===== Firebase ===== */
-function initFB(){try{firebase.initializeApp(CFG.fb);DB=firebase.database();try{const A=firebase.auth();A.onAuthStateChanged(u=>{window.NLUSER=u||null;if(!u)A.signInAnonymously().catch(e=>{console.warn('anon auth',e);const c=e&&e.code||'';if(!/^https?:$/.test(location.protocol))return netBanner('Site ko https link se kholo (WhatsApp/file se kholne par login system nahi chalta)',0);if(c==='auth/operation-not-allowed'||c==='auth/admin-restricted-operation')return netBanner('Firebase Anonymous login band hai (Console > Authentication > Anonymous ON karo)');if(c==='auth/unauthorized-domain')return netBanner('Firebase me apni site ka domain add karo (Authentication > Settings > Authorized domains)');if(c!=='auth/network-request-failed')netBanner('Login system error: '+c)})})}catch(e){console.warn(e)}}catch(e){netBanner('Server se connect nahi ho paya (Firebase start nahi hua)');return}
+function initFB(){try{firebase.initializeApp(CFG.fb);DB=firebase.database();try{const A=firebase.auth();A.onAuthStateChanged(u=>{window.NLUSER=u||null;if(u&&window.NLAUTHERR){window.NLAUTHERR=0;netBanner('')}if(!u)A.signInAnonymously().catch(e=>{console.warn('anon auth',e);const c=e&&e.code||'';if(!/^https?:$/.test(location.protocol))return netBanner('Site ko https link se kholo (WhatsApp/file se kholne par login system nahi chalta)',0);if(c==='auth/operation-not-allowed'||c==='auth/admin-restricted-operation')return window.NLAUTHERR=1,netBanner('Anonymous login band hai: Firebase Console > Authentication > Sign-in method > Anonymous > Enable karo, phir page reload karo',0);if(c==='auth/unauthorized-domain')return netBanner('Firebase me apni site ka domain add karo (Authentication > Settings > Authorized domains)');if(c!=='auth/network-request-failed')netBanner('Login system error: '+c)})})}catch(e){console.warn(e)}}catch(e){netBanner('Server se connect nahi ho paya (Firebase start nahi hua)');return}
  DB.ref('library/seats').on('value',s=>{const v=s.val();seats=Array.from({length:68},(_,i)=>!v||v[i]!==false);drawSeats()});
  DB.ref('library/notifications').on('value',s=>{notices=Object.values(s.val()||{});drawNotices();noticeNote()});
  DB.ref('library/water').on('value',s=>{const v=s.val()||{};water={batches:Object.values(v.batches||{}),history:Object.values(v.history||{})};drawWater();waterNotify()});
@@ -868,7 +870,7 @@ const ACT={portal:()=>PT.m?(show('portal'),ptDraw()):stLogin(),checkin:()=>PT.m?
 function navMark(id){const k=id==='home'?'home':id.startsWith('c-')?id.slice(2):(CATS.find(c=>c[4].some(g=>g[1].includes(id)))||[])[0];document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===k));curTab=k||'home';applyTheme(curTab)}
 function buildHome(){
  $('nav').innerHTML=[['home','house','Home']].concat(CATS.filter(c=>admin||c[0]!=='admin').map(c=>[c[0],c[2],c[1].split(' ')[0]])).map(n=>`<button data-s="${n[0]}" onclick="go('${n[0]==='home'?'home':'c-'+n[0]}')"><i class="fa-solid fa-${n[1]}"></i>${n[2]}</button>`).join('');
- const T=(i,c)=>`<div class="tile" role="button" tabindex="0" style="--c:${c}" onclick="go('${i}')" onkeydown="if(event.key==='Enter')go('${i}')"><i class="fa-solid fa-${ITEMS[i][0]}"></i>${ITEMS[i][1]}</div>`;
+ const T=(i,c)=>!ITEMS[i]?'':`<div class="tile" role="button" tabindex="0" style="--c:${c}" onclick="go('${i}')" onkeydown="if(event.key==='Enter')go('${i}')"><i class="fa-solid fa-${ITEMS[i][0]}"></i>${ITEMS[i][1]}</div>`;
  $('quick').innerHTML=QUICK.map(i=>T(i,'var(--br)')).join('');
  $('tiles').innerHTML=CATS.filter(c=>c[0]!=='admin').map(c=>`<div class="cat" role="button" tabindex="0" style="--c:${COL[c[0]]}" onclick="go('c-${c[0]}')" onkeydown="if(event.key==='Enter')go('c-${c[0]}')"><div class="ci"><i class="fa-solid fa-${c[2]}"></i></div><div><b>${c[1]}</b><small>${c[3]}</small></div></div>`).join('');
  CATS.forEach(c=>{let e=$('s-c-'+c[0]);if(!e){e=document.createElement('section');e.id='s-c-'+c[0];e.className='sec';document.querySelector('main').appendChild(e)}
@@ -956,7 +958,7 @@ async function verifyCred(n,m,p){if(lockd())return null;if(!n||!/^\d{10}$/.test(
  try{const sc=(await DB.ref('library/security/'+m).once('value')).val();if(sc&&sc.until>Date.now()){toast(`Account ${Math.ceil((sc.until-Date.now())/6e4)} min ke liye lock hai`);return null}
  const [a,s]=(await Promise.all([DB.ref('library/auth/'+m).once('value'),DB.ref('library/students/'+m).once('value')])).map(x=>x.val());
  if(!a||!s||norm(s.name)!==norm(n)||!await chkH(a.pin,m+':'+p)){fail();logSec('login-fail',m);DB.ref('library/security/'+m).transaction(v=>{v=v||{n:0};v.n=(v.n||0)+1;if(v.n>=5){v.until=Date.now()+3e5;v.n=0}return v}).then(r=>{const v=r.snapshot.val();if(v&&v.until>Date.now()&&v.n===0)tg(`🚨 <b>Account locked</b> (5 galat PIN)\nMobile: ${esc(m)}`)});toast('Name, mobile or PIN is wrong');return null}
- DB.ref('library/security/'+m).remove();DB.ref('library/names/'+nameKey(s.name)).transaction(v=>v||{m,t:Date.now()});if(!String(a.pin).startsWith('p2:'))DB.ref('library/auth/'+m+'/pin').set(await H2(m+':'+p));if(s.status==='pending'||s.status==='disapproved'){toast(s.status==='pending'?'⏳ Admin approval ke baad hi login hoga':'🚫 Admin ne approval hata diya hai');return null}return s}catch(e){toast('Login check nahi hua: '+errMsg(e));return null}}
+ DB.ref('library/security/'+m).remove();DB.ref('library/names/'+nameKey(s.name)).transaction(v=>v||{m,t:Date.now()});if(!String(a.pin).startsWith('p2:'))DB.ref('library/auth/'+m+'/pin').set(await H2(m+':'+p));if(s.status==='pending'){window.nlWait(m,s.name);return null}if(s.status==='disapproved'){toast(s.status==='pending'?'⏳ Admin approval ke baad hi login hoga':'🚫 Admin ne approval hata diya hai');return null}return s}catch(e){toast('Login check nahi hua: '+errMsg(e));return null}}
 async function doLogin(e){if(e)e.preventDefault();const n=$('lgN').value.trim(),m=$('lgM').value.trim(),p=$('lgP').value.trim(),s=await verifyCred(n,m,p);if(!s)return;if(s.status==='pending')return toast('⏳ Registration manager approval ke intezar mein hai');if(s.status==='disapproved')return toast('🚫 The admin has withdrawn your approval hai, manager se milo');
  sv('nl_lock',{n:0,u:0});sv('nl_sess',{m,exp:Date.now()+30*864e5});sv('nl_last',{n:s.name,m});credSave(m,p,s.name);{const dv=await devInfo();DB.ref('library/logins/'+m).push({time:Date.now(),ip:dv.ip,dev:dv.name});DB.ref('library/students/'+m+'/dev').set(dv).catch(()=>{})}closeModal();ptStart(m);show('portal');toast(`Welcome ${s.name} 👋`)}
 function seatBtns(id){return seats.map((a,i)=>`<button type="button" class="seat ${a?'free':''}" ${a?'':'disabled'} onclick="pickSeat('${id}',${i+1})">${i+1}</button>`).join('')}
@@ -1147,7 +1149,7 @@ function ensureDB(){return new Promise(r=>{if(!DB){toast('Server is not connecte
 async function bootFB(){if(!window.firebase||!firebase.database){for(const b of[['https://cdnjs.cloudflare.com/ajax/libs/firebase/8.10.1/','.min.js'],['https://cdn.jsdelivr.net/npm/firebase@8.10.1/','.js']]){try{await loadJS(b[0]+'firebase-app'+b[1]);await loadJS(b[0]+'firebase-database'+b[1]);if(window.firebase&&firebase.database)break}catch{}}}
  if(window.firebase&&firebase.database)initFB();else netBanner('Server se connect nahi ho paya (Firebase load nahi hua). Internet check karke page reload karo.',0)}
 addEventListener('unhandledrejection',e=>{const c=String(e.reason&&(e.reason.code||e.reason.message)||'');if(/permission/i.test(c)){netState.perm=1;netBanner('Firebase Rules data ko block kar rahe hain. Fix guide dekho.')}});
-const RULES='{\n  "rules": {\n    "library": {\n      ".read": true,\n      ".write": true,\n      "doubt_chat": { ".indexOn": ["timestamp"] }\n    }\n  }\n}';
+const RULES="{\n  \"rules\": {\n    \"library\": {\n      \"admins\": {\n        \"$uid\": {\n          \".read\": \"auth != null && auth.uid === $uid\"\n        }\n      },\n      \"students\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$m\": {\n          \".write\": \"auth != null && ((auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.exists())\",\n          \".validate\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || ((!data.child('status').exists() || newData.child('status').exists()) && (!data.child('paidTill').exists() || newData.child('paidTill').exists()))\",\n          \"status\": {\n            \".validate\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === 'pending' || newData.val() === data.val()\"\n          },\n          \"paidTill\": {\n            \".validate\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === '' || newData.val() === data.val()\"\n          }\n        }\n      },\n      \"fee_reqs\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$id\": {\n          \".write\": \"auth != null && ((auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.exists())\",\n          \"status\": {\n            \".validate\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master')) || newData.val() === 'pending' || newData.val() === data.val()\"\n          }\n        }\n      },\n      \"settings\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"notifications\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"holiday\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"payments\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"examcal\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"expenses\": {\n        \".read\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"settings_history\": {\n        \".read\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\"\n      },\n      \"doubt_chat\": {\n        \".read\": true,\n        \".write\": \"auth != null\",\n        \".indexOn\": [\n          \"timestamp\"\n        ]\n      },\n      \"$other\": {\n        \".read\": true,\n        \".write\": \"auth != null\"\n      },\n      \"authmap\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$uid\": {\n          \".write\": \"auth != null && auth.uid === $uid\"\n        }\n      },\n      \"emailmap\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$k\": {\n          \".write\": \"auth != null && ((newData.exists() && newData.child('uid').val() === auth.uid && (!data.exists() || data.child('m').val() === newData.child('m').val())) || (!data.exists() && !newData.exists()) || (!newData.exists() && data.child('m').isString() && !root.child('library/students/' + data.child('m').val()).exists()))\"\n        }\n      },\n      \"auth\": {\n        \".read\": true,\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$m\": {\n          \".write\": \"auth != null && newData.exists()\"\n        }\n      },\n      \"seclog\": {\n        \".read\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$id\": {\n          \".write\": \"auth != null && !data.exists() && newData.exists()\"\n        }\n      },\n      \"fee_audit\": {\n        \".read\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \".write\": \"(auth != null && auth.token.email_verified === true && (auth.token.email === 'gunwantrao2000@gmail.com' || root.child('library/admins/' + auth.uid).val() === 'master'))\",\n        \"$id\": {\n          \".write\": \"auth != null && !data.exists() && newData.exists()\"\n        }\n      }\n    }\n  }\n}";
 function rulesGuide(){modal('🛠️ Firebase Rules fix',`<p class="mu" style="margin-bottom:8px">Agar registration, check-in ya chat mein "PERMISSION_DENIED" / server error aaye, to Firebase Console → Realtime Database → <b>Rules</b> mein ye paste karke <b>Publish</b> karo:</p><pre class="code">${esc(RULES)}</pre><button class="btn p w" onclick="navigator.clipboard&&navigator.clipboard.writeText(RULES).then(()=>toast('Rules copy ho gaye ✅'))"><i class="fa-solid fa-copy"></i> Copy rules</button><button class="btn o w" style="margin-top:8px" onclick="dbTest()"><i class="fa-solid fa-vial"></i> Connection test chalao</button><div id="dbt" style="margin-top:10px"></div>`,true)}
 async function dbTest(){const e=$('dbt');if(e)e.innerHTML='<p class="mu">Testing...</p>';if(!DB){if(e)e.innerHTML='<p class="mu">Firebase load hi nahi hua.</p>';return}const T=[['Read: library/settings',()=>DB.ref('library/settings').once('value')],['Write: library/_test',()=>DB.ref('library/_test').set({t:Date.now()})],['Read: library/students',()=>DB.ref('library/students/0000000000').once('value')],['Delete: library/_test',()=>DB.ref('library/_test').remove()]];let h='';
  for(const [n,f] of T){try{await f();h+=`<div class="li"><span>${n}</span><span class="chip ok">OK</span></div>`}catch(x){h+=`<div class="li"><span>${n}<br><small>${esc(errMsg(x))}</small></span><span class="chip er">Fail</span></div>`}}const el=$('dbt');if(el)el.innerHTML=h}
@@ -7494,7 +7496,8 @@ async function nlAuth(){if(!/^https?:$/.test(location.protocol)){toast('Email/Go
 const out=async()=>{try{await firebase.auth().signOut()}catch{}};
 
 /* ---------- finish login (same as normal PIN login) ---------- */
-function nlSessIn(m,s){if(s.status==='pending'){toast('⏳ Admin approval ke baad hi login hoga');return}if(s.status==='disapproved'){toast('🚫 Admin ne approval hata diya hai, manager se milo');return}
+window.nlSessIn=nlSessIn;
+function nlSessIn(m,s){if(s.status==='pending'){window.nlWait(m,s.name);return}if(s.status==='disapproved'){toast('🚫 Admin ne approval hata diya hai, manager se milo');return}
  sv('nl_lock',{n:0,u:0});sv('nl_sess',{m,exp:Date.now()+30*864e5});sv('nl_last',{n:s.name,m});closeModal();PT.m=m;PT.s=s;PT.tab='ov';try{ptStart(m)}catch{}show('portal');ptDraw();homeHello();toast('Welcome '+s.name+' 👋');[300,1200].forEach(t=>setTimeout(()=>{try{ptDraw();homeHello()}catch{}},t));
  try{devInfo().then(dv=>{DB.ref('library/logins/'+m).push({time:Date.now(),ip:dv.ip,dev:dv.name});DB.ref('library/students/'+m+'/dev').set(dv)}).catch(()=>0)}catch{}}
 async function nlLink(m,uid,email){const ek=eKey(email),tr=await DB.ref('library/emailmap/'+ek).transaction(v=>(v&&v.m!==m)?undefined:{m,uid,t:Date.now()});if(!tr.committed)throw{code:'nl/taken'};await DB.ref('library').update({['authmap/'+uid]:{m,email,t:Date.now()},['students/'+m+'/email']:email})}
@@ -7589,7 +7592,7 @@ async function nlBoot(){try{const h=location.href,redir=sessionStorage.getItem('
  try{const ri=JSON.parse(localStorage.getItem('nl_reset')||'null');if(ri&&Date.now()-ri.t<18e5)NLA.reset=1;else localStorage.removeItem('nl_reset')}catch{}
  const a=await nlAuth();
  if(redir){sessionStorage.removeItem('nl_redir');const r=await a.getRedirectResult();if(r&&r.user)await nlAfter(r.user);return}
- if(a.isSignInWithEmailLink(h)){let e='';try{e=localStorage.getItem('nl_email_link')||''}catch{}if(!e)e=fixMail((prompt('Security ke liye wahi Gmail likho jis par link aaya tha:')||'').trim());if(!okMail(e))return toast('Sahi @gmail.com email likho aur link dobara kholo');
+ if(h.indexOf('adm=1')<0&&a.isSignInWithEmailLink(h)){let e='';try{e=localStorage.getItem('nl_email_link')||''}catch{}if(!e)e=fixMail((prompt('Security ke liye wahi Gmail likho jis par link aaya tha:')||'').trim());if(!okMail(e))return toast('Sahi @gmail.com email likho aur link dobara kholo');
   const r=await a.signInWithEmailLink(e,h);try{localStorage.removeItem('nl_email_link');history.replaceState(null,'',location.pathname+location.hash)}catch{}await nlAfter(r.user)}}catch(e){nlErr(e)}}
 setTimeout(nlBoot,3200);
 })();
@@ -11155,13 +11158,25 @@ function fail(){var l=rd(LK)||{n:0};l.n=(l.n||0)+1;if(l.n>=5){l.u=Date.now()+15*
 var prev=window.adminLogin;
 /* Firebase ne verify kar diya -> purane admin flow ko chalao */
 function enterVia(email){var t=Math.random().toString(36).slice(2)+Date.now();CFG.admin.u=email;CFG.admin.p=NLH(t);var a=q('aU'),b=q('aW');if(a)a.value=email;if(b)b.value=t;window.__fbAdminOK=true;try{prev()}finally{window.__fbAdminOK=false;if(b)b.value=''}}
-var LEG={u:CFG.admin.u,p:CFG.admin.p};
+window.nlEnterAdmin=enterVia;var LEG={u:CFG.admin.u,p:CFG.admin.p};
 window.adminLogin=async function(){if(locked())return;var raw=((q('aU')||{}).value||'').trim(),email=raw.toLowerCase(),p=(q('aW')||{}).value||'';
  if(!raw||!p)return toast('ID aur password likho');var a=A();
- if(a&&raw.indexOf('@')>0){try{toast('Checking...');var r=await a.signInWithEmailAndPassword(email,p);if(await role(r.user)==='master'){del(LK);enterVia(email);try{credSave(email,p,'Master')}catch(e){}return}await a.signOut()}catch(e){if(e&&e.code==='auth/too-many-requests'){fail();return toast(emsg(e))}}}
- if(CFG.legacyLogin!==false){var C=[LEG];try{var st=(await DB.ref('library/settings').once('value')).val()||{};if(st.adminU&&st.adminP)C.push({u:st.adminU,p:st.adminP})}catch(e){}
+ var fbErr='',noRole=null;
+ if(raw.indexOf('@')>0){
+  if(!a)return toast('Login system load nahi hua. Internet check karke page reload karo');
+  try{toast('Checking...');var r=await a.signInWithEmailAndPassword(email,p),ro=null,rerr='';
+   try{ro=(await DB.ref('library/admins/'+r.user.uid).once('value')).val()}catch(e){rerr=(e&&(e.code||e.message))||'read error'}
+   if(String(ro||'').trim().toLowerCase()==='master'){del(LK);enterVia(email);try{credSave(email,p,'Master')}catch(e){}return}
+   noRole={uid:r.user.uid,ro:ro,err:rerr};await a.signOut()}
+  catch(e){if(e&&e.code==='auth/too-many-requests'){fail();return toast(emsg(e))}
+   fbErr=e&&e.code==='auth/operation-not-allowed'?'Firebase Console > Authentication > Sign-in method me Email/Password ON karo':emsg(e)}
+ }
+ if(CFG.legacyLogin!==false){var C=[LEG];try{var st=(await DB.ref('library/settings').once('value')).val()||{};if(st.adminU&&st.adminP)C=[{u:st.adminU,p:st.adminP}]}catch(e){}
   for(var i=0;i<C.length;i++){if(C[i].u&&String(C[i].u).toLowerCase()===email&&NLchk(p,C[i].p)){del(LK);enterVia(C[i].u);return}}}
- fail();toast('Galat ID ya password')};
+ if(noRole)return roleHelp(noRole);
+ fail();toast(fbErr||'Galat ID ya password')};
+function roleHelp(x){modal('⚠️ Admin role set nahi hai','<p>Email aur password <b>sahi hai</b>, par database me is account ko master admin nahi banaya gaya.</p>'+(x.err?'<p>Database read error: '+esc(x.err)+' (Rules check karo)</p>':'')+(x.ro?'<p>Abhi role: '+esc(String(x.ro))+'</p>':'')+'<ol><li>Firebase Console &gt; Realtime Database &gt; Data kholo</li><li><b>library</b> ke andar <b>admins</b> banao</li><li>Uske andar Key = neeche wala UID, Value = <b>master</b></li><li>Dobara login karo</li></ol><label>Aapka UID<input id="rhU" readonly></label><button class="btn p w" id="rhC">UID copy karo</button>',true);
+ q('rhU').value=x.uid;q('rhC').onclick=function(){q('rhU').select();try{navigator.clipboard.writeText(x.uid)}catch(e){document.execCommand('copy')}toast('UID copy ho gaya')}}
 /* login yaad: Firebase session phone par rehta hai -> ek tap se kholo */
 function decorate(){var w=q('aW');if(!w||q('nlOne'))return;var a=A(),u=a&&a.currentUser;
  w.onkeydown=function(e){if(e.key==='Enter')window.adminLogin()};
@@ -11758,6 +11773,97 @@ let busy=0;setInterval(async()=>{try{if(!PT||!PT.m||!PT.s){const o=document.getE
 const sec=document.getElementById('s-portal');if(sec&&!document.getElementById('myDevB'))sec.insertAdjacentHTML('beforeend','<button type="button" id="myDevB" class="btn o w" style="margin-top:10px" onclick="nlDevList()"><i class="fa-solid fa-mobile-screen"></i> Mere login devices</button>');
 const m=PT.m,key='nl_devlog_'+m,td=day(new Date());if(busy||localStorage.getItem(key)===td)return;busy=1;
 const v=await devInfo();await DB.ref('library/logins/'+m).push({time:Date.now(),ip:v.ip,dev:v.name,os:v.os||''});localStorage.setItem(key,td)}catch(e){}busy=0},4000);
+})();
+</script>
+<script id="nl-wait">
+(function(){
+var K='nl_wait',ref=null,cur=null;
+function get(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function stop(){if(ref){ref.off();ref=null}cur=null}
+function clear(){stop();try{localStorage.removeItem(K)}catch(e){}}
+function card(w){return '<div class="card" style="text-align:center;max-width:460px;margin:12px auto"><div style="font-size:3rem">⏳</div><h3>Wait for Admin Approval</h3><p><b>'+esc(w.n||'')+'</b> ('+esc(w.m)+')</p><p class="mu" style="margin:8px 0">Aapka registration ho gaya hai. Admin approve karega tab saari login suvidhayen apne aap chalu ho jayengi.</p><button class="btn p w" onclick="nlWaitCheck()">Status check karo</button><a class="btn ok w" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/918795011001?text='+encodeURIComponent('Namaste, mera registration approve kar dijiye ('+(w.n||'')+', '+w.m+')')+'">Manager ko WhatsApp karo</a><button class="btn o w" style="margin-top:8px" onclick="nlWaitExit()">Dusre account se login</button></div>'}
+function screen(){var w=get();if(w)modal('⏳ Approval baaki hai',card(w))}
+function apply(s,manual){
+ var w=get();if(!w)return;
+ if(!s||s.status==='disapproved'){clear();closeModal();modal('🚫 Approval nahi mila','<p>Aapka registration approve nahi hua. Manager se milein.</p>');try{ptDraw()}catch(e){}return}
+ if(s.status==='pending'){if(manual)toast('⏳ Abhi approval baaki hai');return}
+ clear();try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
+ window.nlSessIn(w.m,s);toast('✅ Admin ne approve kar diya! Welcome '+(s.name||''));
+}
+function watch(){
+ var w=get();if(!w){stop();return}
+ if(cur===w.m||typeof DB==='undefined'||!DB)return;
+ stop();cur=w.m;ref=DB.ref('library/students/'+w.m);
+ ref.on('value',function(x){apply(x.val())},function(){stop()});
+}
+window.nlWait=function(m,n){
+ try{localStorage.setItem(K,JSON.stringify({m:m,n:n}))}catch(e){}
+ closeModal();show('portal');ptDraw();screen();setTimeout(watch,1500);
+};
+window.nlWaitCheck=function(){var w=get();if(!w)return;if(typeof DB==='undefined'||!DB)return toast('Internet check karo');DB.ref('library/students/'+w.m).once('value').then(function(x){apply(x.val(),true)}).catch(function(){toast('Status check nahi hua, internet dekho')})};
+window.nlWaitExit=function(){clear();closeModal();ptDraw();stLogin()};
+var oLogin=window.stLogin;window.stLogin=function(){if(get()&&!PT.m)return screen();return oLogin.apply(this,arguments)};
+var oDraw=window.ptDraw;window.ptDraw=function(){var w=get(),el=document.getElementById('pt');if(w&&!PT.m&&el){el.innerHTML=card(w);return}return oDraw.apply(this,arguments)};
+var oGo=window.go;window.go=function(id){if(get()&&!PT.m&&['checkin','chat','payment'].indexOf(id)>-1)return screen();return oGo.apply(this,arguments)};
+var oDone=window.regDone;window.regDone=function(n,m){var r=oDone.apply(this,arguments);if(!(typeof admin!=='undefined'&&admin)){window.nlWait(m,n)}return r};
+setInterval(watch,3000);
+})();
+</script>
+<script id="nl-adm">
+(function(){
+var SEC='gunwantrao2000@gmail.com',was=false,who='';
+function A(){return firebase.auth()}
+function mail(u){return String(u&&u.email||'').toLowerCase()}
+async function role(u){
+ if(!u||u.isAnonymous||!u.emailVerified)return '';
+ if(mail(u)===SEC)return 'Secondary admin';
+ try{return (await DB.ref('library/admins/'+u.uid).once('value')).val()==='master'?'Main admin':''}catch(e){return ''}
+}
+function card(){
+ modal('🔐 Admin login','<p class="mu">Sirf admin ke Gmail se login hoga.</p><button class="btn p w" onclick="nlAdmGoogle()">Google account se login</button><label>Ya Gmail par login link<input id="admE" type="email" autocomplete="email" autocapitalize="off" placeholder="admin@gmail.com"></label><button class="btn o w" onclick="nlAdmLink()">Gmail par link bhejo</button>');
+}
+async function finish(u){
+ var r=await role(u);
+ try{DB.ref('library/seclog').push({type:r?'admin-login':'admin-denied',m:mail(u),time:Date.now()}).catch(function(){})}catch(e){}
+ if(!r){var id=u&&u.uid,em=mail(u);await A().signOut();modal('🚫 Admin access nahi hai','<p>'+esc(em)+' admin nahi hai.</p><p class="mu">Agar ye main admin ka Gmail hai to Firebase database me library &gt; admins &gt; neeche wala UID = master jodein.</p><input readonly value="'+esc(id||'')+'">');return}
+ who=u.uid;modal('Login...','<input id="aU" hidden><input id="aW" hidden>');window.nlEnterAdmin(mail(u));
+ if(admin){was=true;toast('✅ '+r+' login ho gaya')}
+}
+function fail(e){var c=e&&e.code;toast(c==='auth/operation-not-allowed'?'Firebase me ye login method Enable karo':c==='auth/unauthorized-domain'?'Firebase > Authentication > Authorized domains me site jodo':c==='auth/popup-closed-by-user'?'Login band kar diya':'Login nahi hua: '+(c||e&&e.message||'error'))}
+window.nlAdmGoogle=async function(){
+ var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+ try{var r=await A().signInWithPopup(p);await finish(r.user)}
+ catch(e){if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment')){try{sessionStorage.setItem('nl_adm_redir','1');await A().signInWithRedirect(p)}catch(x){fail(x)}}else fail(e)}
+};
+window.nlAdmLink=async function(){
+ var e=(document.getElementById('admE').value||'').trim().toLowerCase();
+ if(!/^[^@\s]+@gmail\.com$/.test(e))return toast('Sahi Gmail likho');
+ try{await A().sendSignInLinkToEmail(e,{url:location.origin+location.pathname+'?adm=1',handleCodeInApp:true});localStorage.setItem('nl_adm_email',e);closeModal();toast('📩 Link bhej diya. Gmail (Spam bhi) check karo')}catch(x){fail(x)}
+};
+window.openAdmin=window.nlSecOpen=window.adminLogin=window.nlSecLogin=async function(){
+ if(admin)return window.go('c-admin');
+ var u=null;try{u=A().currentUser}catch(e){return toast('Internet check karke page reload karo')}
+ if(await role(u))return finish(u);
+ card();
+};
+/* admin band hua (logout / idle) -> Firebase se bhi logout; user badla -> panel band */
+setInterval(function(){
+ if(!was)return;var u=null;try{u=A().currentUser}catch(e){}
+ if(admin&&(!u||u.uid!==who)){admin=false;try{drawWater();buildHome();show('home')}catch(e){}}
+ if(!admin){was=false;if(u&&u.uid===who)A().signOut()}
+},1000);
+/* wapas aane par: email link ya Google redirect */
+(async function boot(n){
+ var link=location.search.indexOf('adm=1')>-1,red=false;try{red=!!sessionStorage.getItem('nl_adm_redir')}catch(e){}
+ if(!link&&!red)return;
+ if(typeof firebase==='undefined'||!firebase.apps.length||!firebase.auth||!DB){if(n<40)setTimeout(function(){boot(n+1)},500);return}
+ try{
+  if(red){sessionStorage.removeItem('nl_adm_redir');var r=await A().getRedirectResult();if(r&&r.user)await finish(r.user);return}
+  if(!A().isSignInWithEmailLink(location.href))return;
+  var e=localStorage.getItem('nl_adm_email')||(prompt('Jis Gmail par link aaya, wo likho:')||'').trim().toLowerCase();
+  var x=await A().signInWithEmailLink(e,location.href);localStorage.removeItem('nl_adm_email');history.replaceState(null,'',location.pathname);await finish(x.user);
+ }catch(z){fail(z)}
+})(0);
 })();
 </script>
 </body>
